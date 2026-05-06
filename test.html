@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AstroTouch | Certified Rudraksha & Handwritten Kundli</title>
+    <style>
+        :root {
+            --primary-orange: #FF6B00;
+            --deep-orange: #E65100;
+            --text-dark: #222;
+            --white: #ffffff;
+            --light-gray: #f4f4f4;
+            --soft-gold: #FFF9E1;
+            --whatsapp-green: #25D366;
+            --danger-red: #D32F2F;
+        }
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        body { background-color: var(--white); color: var(--text-dark); }
+
+        /* ── PROMO BANNER ── */
+        .promo-banner {
+            padding: 11px 12px; text-align: center; font-size: 0.85rem;
+            border-bottom: 1px solid #ffe0cc; min-height: 42px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; transition: background-color 0.5s ease, color 0.5s ease;
+            background: var(--soft-gold);
+        }
+        .promo-banner a { font-weight: bold; text-decoration: underline; color: inherit; }
+        #carousel-text { display: inline-block; white-space: nowrap; transition: color 0.5s ease; }
+        .slide-in { animation: slideRight 0.5s forwards; }
+        @keyframes slideRight { 0% { transform: translateX(-100%); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+
+        /* ── FREE GIFT PROGRESS BAR ── */
+        #free-gift-bar {
+            background: linear-gradient(90deg, #1a7a1a, #2e7d32);
+            color: #fff; padding: 10px 16px; font-size: 0.8rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+            position: relative;
+        }
+        #free-gift-bar.hidden { display: none; }
+        .gift-bar-inner { flex: 1; }
+        .gift-bar-text { font-weight: 700; margin-bottom: 5px; }
+        .gift-progress-track { background: rgba(255,255,255,0.3); border-radius: 10px; height: 7px; }
+        .gift-progress-fill { background: #fff; border-radius: 10px; height: 7px; transition: width 0.5s ease; }
+        .gift-close { background: none; border: none; color: rgba(255,255,255,0.8); cursor: pointer; font-size: 1.1rem; flex-shrink: 0; }
+
+        /* ── HEADER ── */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 13px 18px; background: #fff; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.07);
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; color: var(--primary-orange); text-decoration: none; }
+        .header-right { display: flex; align-items: center; gap: 8px; }
+        .nav-links a { font-size: 0.78rem; font-weight: 700; color: var(--text-dark); text-decoration: none; margin-left: 14px; text-transform: uppercase; }
+        .nav-links a.active { color: var(--primary-orange); }
+        .cart-icon-container { position: relative; cursor: pointer; padding: 5px; margin-left: 8px; }
+        .cart-count { position: absolute; top: -2px; right: -2px; background: var(--danger-red); color: white; font-size: 10px; padding: 2px 5px; border-radius: 50%; font-weight: bold; }
+        .cart-bounce { animation: cart-bounce 0.4s ease; }
+        @keyframes cart-bounce { 0%,100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+        /* ── TOAST ── */
+        #cart-toast {
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+            background: #333; color: white; padding: 11px 22px; border-radius: 50px;
+            font-size: 0.85rem; font-weight: bold; z-index: 3000;
+            transition: top 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        #cart-toast.show { top: 20px; }
+
+        /* ── TRUST BAR ── */
+        .trust-bar {
+            display: flex; justify-content: space-around; padding: 16px 10px;
+            background: #fdfdfd; border-bottom: 1px solid #f0f0f0; text-align: center;
+        }
+        .trust-item { flex: 1; display: flex; flex-direction: column; align-items: center; }
+        .trust-item span:first-child { font-size: 1.2rem; margin-bottom: 4px; }
+        .trust-text { font-size: 0.62rem; font-weight: 700; color: #666; letter-spacing: 0.5px; text-transform: uppercase; }
+
+        /* ── PANDIT HERO ── */
+        .pandit-consultation-hero { background: #fff; padding: 22px 18px; text-align: center; border-bottom: 1px solid #eee; }
+        .no-ai-badge { display: inline-block; border: 1px solid var(--danger-red); color: var(--danger-red); font-size: 0.63rem; font-weight: 800; padding: 3px 10px; border-radius: 4px; margin-bottom: 9px; text-transform: uppercase; }
+        .pandit-consultation-hero h2 { font-size: 1.35rem; color: #3e2723; line-height: 1.3; margin-bottom: 9px; }
+        .pandit-consultation-hero p { font-size: 0.88rem; color: #666; margin-bottom: 18px; }
+        .btn-pandit { display: inline-block; background: var(--primary-orange); color: #fff; text-decoration: none; font-weight: 800; padding: 14px 28px; border-radius: 50px; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(255,107,0,0.4); animation: pulse-orange 2s infinite; }
+
+        /* ── CATEGORY STRIP ── */
+        .category-container { display: flex; overflow-x: auto; gap: 18px; padding: 18px 16px; background: #fff; scrollbar-width: none; }
+        .category-container::-webkit-scrollbar { display: none; }
+        .category-item { display: flex; flex-direction: column; align-items: center; min-width: 76px; cursor: pointer; transition: transform 0.2s ease; }
+        .category-item:active { transform: scale(0.9); }
+        .category-img-wrapper { width: 63px; height: 63px; border-radius: 50%; border: 2px solid var(--soft-gold); padding: 2px; margin-bottom: 7px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 9px rgba(0,0,0,0.08); background: white; overflow: hidden; }
+        .category-img-wrapper img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .rashi-icon { font-size: 1.9rem; }
+        .category-name { font-size: 0.68rem; font-weight: 700; color: #333; text-align: center; text-transform: capitalize; line-height: 1.2; }
+
+        /* ── CART DRAWER ── */
+        #cart-drawer { position: fixed; top: 0; right: 0; width: 370px; height: 100%; background: white; box-shadow: -5px 0 15px rgba(0,0,0,0.1); z-index: 2000; padding: 20px 18px; transform: translateX(100%); transition: transform 0.3s ease; display: flex; flex-direction: column; box-sizing: border-box; overflow-x: hidden; }
+        #cart-drawer.active { transform: translateX(0); }
+        body.cart-open { overflow: hidden; touch-action: none; }
+
+        /* ── PRODUCT DETAIL MODAL ── */
+        /* ══ PRODUCT SHEET OVERLAY ══ */
+        #pd-overlay {
+            display:none; position:fixed; inset:0; z-index:3000;
+            background:rgba(0,0,0,0); backdrop-filter:blur(0px);
+            transition: background 0.4s ease, backdrop-filter 0.4s ease;
+        }
+        #pd-overlay.active   { display:block; background:rgba(0,0,0,0.55); backdrop-filter:blur(4px); }
+        #pd-overlay.closing  { background:rgba(0,0,0,0); backdrop-filter:blur(0px); }
+
+        /* ══ KEYFRAMES ══ */
+        @keyframes sheetUp {
+            0%   { transform:translateY(100%) scale(0.96); opacity:0; }
+            60%  { transform:translateY(-8px) scale(1.005); opacity:1; }
+            80%  { transform:translateY(3px) scale(0.999); }
+            100% { transform:translateY(0) scale(1); opacity:1; }
+        }
+        @keyframes sheetDown {
+            0%   { transform:translateY(0) scale(1); opacity:1; }
+            100% { transform:translateY(110%) scale(0.94); opacity:0; }
+        }
+        @keyframes handlePulse {
+            0%,100% { width:40px; background:#ddd; }
+            50%      { width:56px; background:var(--primary-orange); }
+        }
+        @keyframes fadeInUp {
+            from { opacity:0; transform:translateY(18px); }
+            to   { opacity:1; transform:translateY(0); }
+        }
+        @keyframes shimmer {
+            0%   { background-position: -400px 0; }
+            100% { background-position:  400px 0; }
+        }
+        @keyframes dotBounce {
+            0%,100% { transform:scaleY(1); }
+            40%      { transform:scaleY(1.6); }
+        }
+
+        /* ══ SHEET ══ */
+        #pd-sheet {
+            position:fixed; bottom:0; left:0; right:0;
+            background:#fff;
+            border-radius:26px 26px 0 0;
+            z-index:3001; max-height:92vh; overflow-y:auto;
+            transform:translateY(100%) scale(0.96);
+            opacity:0;
+            padding-bottom:28px;
+            box-shadow: 0 -12px 60px rgba(0,0,0,0.22), 0 -2px 0 rgba(255,107,0,0.15);
+            will-change: transform, opacity;
+        }
+        #pd-sheet.active {
+            animation: sheetUp 0.55s cubic-bezier(0.22,1,0.36,1) forwards;
+        }
+        #pd-sheet.closing {
+            animation: sheetDown 0.38s cubic-bezier(0.4,0,1,1) forwards;
+        }
+        body.pd-open { overflow:hidden; touch-action:none; }
+
+        /* ══ HANDLE ══ */
+        .pd-handle {
+            width:40px; height:5px;
+            background:linear-gradient(90deg, #e0e0e0, #bbb, #e0e0e0);
+            background-size: 800px 5px;
+            border-radius:10px;
+            margin:16px auto 12px; display:block;
+            cursor:grab; transition: width 0.3s ease, background 0.3s ease;
+        }
+        .pd-handle:hover, .pd-handle:active {
+            width:56px;
+            background: linear-gradient(90deg, var(--primary-orange), #ff9a3c, var(--primary-orange));
+            animation: shimmer 1.2s infinite linear;
+        }
+        /* carousel — fixed height, isolated from sheet scroll */
+        .pd-carousel { position:relative; overflow:hidden; background:#fff8f2; touch-action:pan-y; }
+        .pd-slides { display:flex; transition:transform 0.35s ease; will-change:transform; }
+        .pd-slide { min-width:100%; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+        .pd-slide img { width:100%; height:100%; object-fit:contain; padding:12px; pointer-events:none; }
+        .pd-dots { display:flex; justify-content:center; gap:6px; padding:8px 0 4px; }
+        .pd-dot { width:7px; height:7px; border-radius:50%; background:#e0e0e0; cursor:pointer; transition:all .2s; }
+        .pd-dot.active { background:var(--primary-orange); width:20px; border-radius:4px; }
+        .pd-arrow { position:absolute; top:50%; transform:translateY(-50%); background:rgba(255,255,255,0.95); border:none; border-radius:50%; width:38px; height:38px; font-size:1.3rem; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,0.18); z-index:10; display:flex; align-items:center; justify-content:center; color:#333; line-height:1; }
+        .pd-arrow.left { left:10px; }
+        .pd-arrow.right { right:10px; }
+        .pd-arrow:active { background:var(--primary-orange); color:#fff; }
+        .pd-body { padding:16px 18px 0; }
+        .pd-badge { display:inline-block; background:#e8f5e9; color:#2e7d32; font-size:0.58rem; font-weight:800; padding:3px 9px; border-radius:5px; letter-spacing:.5px; margin-bottom:8px; }
+        .pd-name { font-size:1.05rem; font-weight:800; color:#1C0A00; margin-bottom:6px; line-height:1.3; }
+        .pd-price-row { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+        .pd-price { font-size:1.3rem; font-weight:900; color:var(--primary-orange); }
+        .pd-old { font-size:0.85rem; color:#aaa; text-decoration:line-through; }
+        .pd-save { background:#fff3e0; color:#e65100; font-size:0.65rem; font-weight:800; padding:3px 8px; border-radius:5px; }
+        .pd-desc { font-size:0.82rem; color:#555; line-height:1.7; margin-bottom:14px; }
+        .pd-divider { border:none; border-top:1px solid #f0f0f0; margin:12px 0; }
+        .pd-highlights { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
+        .pd-hl { background:#fff8f0; border:1px solid #ffe0c0; border-radius:8px; padding:6px 10px; font-size:0.68rem; color:#c04a00; font-weight:600; display:flex; align-items:center; gap:4px; }
+        .pd-actions { display:flex; gap:10px; padding:0 18px; }
+        .pd-qty { display:flex; align-items:center; background:#f9f9f9; border-radius:8px; border:1px solid #eee; }
+        .pd-qty button { background:none; border:none; width:36px; height:40px; font-size:1.2rem; cursor:pointer; color:var(--primary-orange); font-weight:bold; }
+        .pd-qty span { min-width:28px; text-align:center; font-weight:700; font-size:0.9rem; }
+        .pd-add { flex:1; background:#fff; color:var(--primary-orange); border:1.5px solid var(--primary-orange); padding:11px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer; }
+        .pd-buy { flex:2; background:var(--primary-orange); color:#fff; border:none; padding:11px; border-radius:8px; font-weight:800; font-size:0.82rem; cursor:pointer; box-shadow:0 4px 12px rgba(255,107,0,0.3); }
+        .cart-header { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 14px; align-items: center; }
+        .cart-items { flex-grow: 1; overflow-y: auto; }
+        .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #f0f0f0; font-size: 0.85rem; gap: 9px; }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item-img { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; background: #f9f9f9; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .cart-item-info { flex-grow: 1; }
+        .cart-item-name { font-weight: 700; color: #333; display: block; margin-bottom: 2px; }
+        .cart-item-sub { font-size: 0.73rem; color: #777; }
+        .remove-item-btn { color: var(--danger-red); border: 1px solid var(--danger-red); background: #fff; cursor: pointer; font-size: 1rem; font-weight: bold; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .cart-footer { background: #fafafa; padding: 14px; border-radius: 12px; margin-top: auto; border: 1px solid #eee; }
+        .total-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
+        .total-label { font-size: 0.85rem; color: #666; font-weight: 600; }
+        .total-price { font-size: 1.2rem; font-weight: 800; color: var(--primary-orange); }
+
+        /* ── COUPON BOX ── */
+        .coupon-box { background: #fff; border: 1px solid #ffe0c0; border-radius: 12px; padding: 11px 10px; margin-bottom: 10px; }
+        .coupon-row { display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box; }
+        .coupon-icon { font-size: 1rem; flex-shrink: 0; }
+        .coupon-input { flex: 1; min-width: 0; border: 1.5px solid #ddd; border-radius: 8px; padding: 8px 8px; font-size: 0.78rem; font-family: inherit; outline-color: var(--primary-orange); font-weight: 700; letter-spacing: 1px; color: #333; box-sizing: border-box; width: 100%; }
+        .coupon-input.valid   { border-color: #2e7d32; background: #f6fff6; }
+        .coupon-input.invalid { border-color: var(--danger-red); background: #fff8f8; }
+        .coupon-apply-btn { background: var(--primary-orange); color: #fff; border: none; border-radius: 8px; padding: 8px 11px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit; flex-shrink: 0; white-space: nowrap; }
+        .coupon-apply-btn.remove { background: #eee; color: #555; }
+        .coupon-msg { font-size: 0.7rem; font-weight: 700; margin-top: 6px; min-height: 14px; }
+        .coupon-msg.success { color: #2e7d32; }
+        .coupon-msg.error   { color: var(--danger-red); }
+        .coupon-chips { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+        .coupon-chip { background: #fff8f0; border: 1px dashed var(--primary-orange); border-radius: 5px; padding: 3px 9px; font-size: 0.65rem; font-weight: 800; color: var(--primary-orange); cursor: pointer; letter-spacing: 0.5px; }
+        .coupon-chip:active { background: var(--primary-orange); color: #fff; }
+
+        /* ── ORDER SUMMARY ── */
+        .order-summary { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
+        .summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 0.8rem; color: #555; }
+        .summary-row:last-child { margin-bottom: 0; }
+        .summary-label { font-weight: 500; }
+        .summary-val   { font-weight: 700; color: #333; }
+        .summary-divider { height: 1px; background: #f0f0f0; margin: 9px 0; }
+        .summary-grand { font-size: 0.95rem; font-weight: 900; color: var(--text-dark); }
+        .summary-grand span:last-child { color: var(--primary-orange); font-size: 1.05rem; }
+        .summary-savings { background: linear-gradient(90deg,#f6fff6,#e8f5e9); border: 1px solid #c8e6c9; border-radius: 8px; padding: 7px 10px; font-size: 0.72rem; color: #2e7d32; margin-top: 9px; text-align: center; }
+
+        /* ── CHECKOUT FORM ── */
+        .checkout-form { display: flex; flex-direction: column; gap: 13px; }
+        .form-group { display: flex; flex-direction: column; gap: 4px; }
+        .form-group label { font-size: 0.73rem; font-weight: 700; color: #555; text-transform: uppercase; }
+        .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 9px 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.85rem; outline-color: var(--primary-orange); font-family: inherit; }
+        .form-group { position: relative; }
+        .form-group input, .form-group textarea, .form-group select { transition: border-color 0.2s, box-shadow 0.2s; }
+        .form-group input.invalid, .form-group textarea.invalid, .form-group select.invalid { border-color: var(--danger-red); background: #fff8f8; box-shadow: 0 0 0 3px rgba(211,47,47,0.08); }
+        .form-group input.valid, .form-group textarea.valid, .form-group select.valid { border-color: #2e7d32; background: #f6fff6; box-shadow: 0 0 0 3px rgba(46,125,50,0.08); }
+        .field-tick { position: absolute; right: 10px; top: 34px; font-size: 0.85rem; color: #2e7d32; display: none; pointer-events: none; }
+        .field-tick.show { display: block; }
+        .field-error { font-size: 0.68rem; color: var(--danger-red); margin-top: 3px; display: none; font-weight: 600; }
+        .field-error.show { display: block; }
+        .char-count { font-size: 0.62rem; color: #aaa; text-align: right; margin-top: 2px; }
+        .discount-note { background: #fff8f0; border: 1px dashed var(--primary-orange); border-radius: 6px; padding: 8px 10px; font-size: 0.75rem; color: var(--deep-orange); font-weight: 600; display: none; }
+        .discount-note.show { display: block; }
+
+        /* ── PAYMENT CARDS ── */
+        .pay-options { display: flex; gap: 9px; margin-top: 5px; }
+        .pay-card { flex: 1; border: 2px solid #e0e0e0; border-radius: 10px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; transition: border-color 0.2s, background 0.2s; background: #fafafa; position: relative; }
+        .pay-card.active { border-color: var(--primary-orange); background: #fff8f2; }
+        .pay-card .pay-icon { font-size: 1.3rem; }
+        .pay-card .pay-logo { width: 52px; height: 28px; object-fit: contain; }
+        .pay-card .pay-name { font-size: 0.68rem; font-weight: 700; color: #444; text-align: center; line-height: 1.3; }
+        .pay-card .pay-discount { background: #2e7d32; color: #fff; font-size: 0.55rem; padding: 1px 5px; border-radius: 4px; font-weight: 800; }
+        .pay-card .pay-check { position: absolute; top: 5px; right: 7px; color: var(--primary-orange); font-size: 0.75rem; font-weight: 900; }
+        .upi-logos { display: flex; gap: 10px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
+        .upi-logo-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .upi-logo-item img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; border: 1px solid #eee; padding: 3px; background: #fff; }
+        .upi-logo-item span { font-size: 0.58rem; color: #888; font-weight: 600; }
+
+        /* ── PRODUCT SECTION ── */
+        .product-section { padding: 18px 16px; scroll-margin-top: 80px; }
+        .section-title { font-size: 1.05rem; margin-bottom: 14px; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; }
+        .card {
+            border: 1px solid #efefef; border-radius: 12px; padding: 11px;
+            position: relative; display: flex; flex-direction: column;
+            transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.15s ease;
+            overflow: hidden;
+        }
+        .card:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 16px rgba(255,107,0,0.18);
+        }
+        /* Ripple effect on card tap */
+        .card-ripple {
+            position:absolute; border-radius:50%;
+            background: radial-gradient(circle, rgba(255,107,0,0.25) 0%, transparent 70%);
+            transform: scale(0); pointer-events:none; z-index:20;
+            animation: rippleOut 0.55s ease-out forwards;
+        }
+        @keyframes rippleOut {
+            to { transform:scale(4); opacity:0; }
+        }
+        .cert-tag { position: absolute; top: 9px; left: 9px; background: #fff; color: #2ecc71; font-size: 0.48rem; padding: 2px 5px; border-radius: 4px; border: 1px solid #2ecc71; font-weight: bold; z-index: 5; }
+        .product-img { width: 100%; aspect-ratio: 1/1; object-fit: contain; margin-bottom: 9px; }
+        .old-price { text-decoration: line-through; color: #999; font-size: 0.73rem; margin-right: 4px; font-weight: normal; }
+        .qty-picker { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 7px 0; background: #f9f9f9; border-radius: 5px; }
+        .qty-btn { border: none; background: none; font-size: 1.2rem; cursor: pointer; color: var(--primary-orange); font-weight: bold; padding: 4px 9px; }
+        .qty-val { font-size: 0.9rem; font-weight: bold; }
+        .add-cart-btn { background: #fff; color: var(--primary-orange); border: 1px solid var(--primary-orange); padding: 8px; border-radius: 6px; font-weight: 700; font-size: 0.73rem; cursor: pointer; margin-bottom: 5px; }
+        .buy-now-btn { background: var(--primary-orange); color: white; border: none; padding: 9px; border-radius: 6px; font-weight: 700; font-size: 0.73rem; cursor: pointer; }
+
+        /* ── COMBO DEALS ── */
+        .combo-section { padding: 6px 16px 20px; }
+        .combo-card { border: 1px solid #ffe8d6; border-radius: 14px; overflow: hidden; margin-bottom: 12px; background: #fff; box-shadow: 0 3px 12px rgba(255,107,0,0.08); }
+        .combo-inner { display: flex; align-items: flex-start; gap: 12px; padding: 13px; }
+        .combo-emoji { width: 52px; height: 52px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 27px; box-shadow: 0 2px 8px rgba(255,107,0,0.14); flex-shrink: 0; }
+        .combo-info { flex: 1; }
+        .combo-badge { display: inline-block; font-size: 0.58rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; color: #fff; letter-spacing: 0.5px; }
+        .combo-name { font-size: 0.88rem; font-weight: 800; color: var(--text-dark); margin: 4px 0 2px; line-height: 1.3; }
+        .combo-benefit { font-size: 0.72rem; color: #888; line-height: 1.4; }
+        .combo-items { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 13px 10px; }
+        .combo-chip { background: #fff8f0; border: 1px solid #ffe0c0; border-radius: 20px; padding: 3px 9px; font-size: 0.65rem; color: #c04a00; font-weight: 600; }
+        .combo-footer { display: flex; align-items: center; justify-content: space-between; padding: 10px 13px 13px; border-top: 1px solid #fff0e5; }
+        .combo-prices { display: flex; align-items: baseline; gap: 6px; }
+        .combo-price-new { font-size: 1.1rem; font-weight: 900; color: var(--primary-orange); }
+        .combo-price-old { font-size: 0.78rem; color: #bbb; text-decoration: line-through; }
+        .combo-off { background: #fff0e8; color: var(--primary-orange); font-size: 0.65rem; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
+        .combo-add-btn { background: var(--primary-orange); color: #fff; border: none; border-radius: 8px; padding: 9px 16px; font-size: 0.78rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+
+        /* ── REVIEWS ── */
+        .reviews-section { padding: 6px 16px 22px; }
+        .reviews-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 13px; }
+        .reviews-header h2 { font-size: 1.05rem; }
+        .reviews-rating { font-size: 0.78rem; color: #888; }
+        .reviews-nav { display: flex; gap: 8px; }
+        .review-nav-btn { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #eee; background: #f9f9f9; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+        .review-nav-btn.active-btn { background: var(--primary-orange); color: #fff; border-color: var(--primary-orange); }
+        .reviews-track-wrap { display: flex; gap: 12px; overflow: hidden; }
+        .review-card { border: 1px solid #efefef; border-radius: 14px; padding: 13px; min-width: 240px; flex-shrink: 0; background: #fff; box-shadow: 0 2px 10px rgba(255,107,0,0.06); transition: opacity 0.3s, transform 0.3s; }
+        .review-card.dimmed { opacity: 0.55; transform: scale(0.97); }
+        .review-stars { color: #FF9800; font-size: 0.85rem; margin-bottom: 5px; }
+        .review-text { font-size: 0.8rem; color: #444; line-height: 1.5; margin-bottom: 8px; }
+        .review-author { display: flex; justify-content: space-between; align-items: center; }
+        .review-name { font-size: 0.72rem; font-weight: 700; color: #333; }
+        .review-meta { font-size: 0.65rem; color: #aaa; }
+        .verified-badge { font-size: 0.62rem; color: #2e7d32; font-weight: 600; }
+        .review-product { font-size: 0.65rem; color: var(--primary-orange); font-weight: 600; }
+        .review-dots { display: flex; gap: 6px; justify-content: center; margin-top: 12px; }
+        .review-dot { height: 6px; border-radius: 6px; background: #e0e0e0; cursor: pointer; transition: all 0.2s; }
+        .review-dot.active { background: var(--primary-orange); width: 18px; }
+        .review-dot { width: 6px; }
+
+        /* ── REFERRAL BANNER ── */
+        .referral-banner {
+            margin: 6px 16px 18px;
+            background: linear-gradient(135deg, #FF6B00, #E65100);
+            border-radius: 16px; padding: 16px; cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,107,0,0.3);
+        }
+        .referral-banner-top { display: flex; justify-content: space-between; align-items: flex-start; }
+        .referral-title { color: #fff; font-size: 1rem; font-weight: 900; }
+        .referral-subtitle { color: rgba(255,255,255,0.85); font-size: 0.75rem; margin-top: 3px; }
+        .referral-tag { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4); border-radius: 6px; padding: 4px 10px; color: #fff; font-size: 0.7rem; font-weight: 700; }
+        .referral-code-row { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 9px 13px; margin-top: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .referral-code { color: #fff; font-size: 1rem; font-weight: 900; letter-spacing: 3px; }
+        .referral-copy-btn { background: #fff; color: var(--primary-orange); border: none; border-radius: 7px; padding: 5px 12px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+
+        /* ── REFERRAL MODAL ── */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; z-index: 2500; justify-content: center; align-items: flex-end; }
+        .modal-overlay.open { display: flex; }
+        .modal-box { background: #fff; width: 100%; max-width: 520px; border-radius: 20px 20px 0 0; padding: 24px 20px; max-height: 90vh; overflow-y: auto; animation: slideUp 0.3s ease; }
+        @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        .modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .modal-hdr h3 { font-size: 1.1rem; color: var(--deep-orange); }
+        .modal-close { font-size: 1.5rem; color: #aaa; cursor: pointer; border: none; background: none; line-height: 1; }
+
+        /* Referral full screen */
+        .referral-hero { background: linear-gradient(135deg, #FF6B00, #E65100); border-radius: 14px; padding: 22px 18px; text-align: center; margin-bottom: 18px; }
+        .referral-hero h2 { color: #fff; font-size: 1.2rem; font-weight: 900; margin-bottom: 5px; }
+        .referral-hero p { color: rgba(255,255,255,0.85); font-size: 0.8rem; }
+        .referral-rewards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+        .reward-box { background: var(--soft-gold); border: 1px solid #ffe0b2; border-radius: 12px; padding: 13px; text-align: center; }
+        .reward-amount { font-size: 1.4rem; font-weight: 900; color: var(--primary-orange); }
+        .reward-label { font-size: 0.72rem; color: #666; margin-top: 3px; }
+        .big-code { font-size: 1.5rem; font-weight: 900; color: var(--primary-orange); letter-spacing: 5px; text-align: center; margin: 8px 0 14px; }
+        .share-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+        .share-btn { border: none; border-radius: 10px; padding: 11px 8px; color: #fff; font-size: 0.75rem; font-weight: 800; cursor: pointer; font-family: inherit; }
+        .ref-steps { margin: 16px 0; }
+        .ref-step { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+        .ref-step-num { width: 28px; height: 28px; border-radius: 50%; background: var(--primary-orange); color: #fff; font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .ref-step-text { font-size: 0.8rem; color: #555; padding-top: 4px; }
+        .ref-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 16px; }
+        .ref-stat-box { background: #f9f9f9; border-radius: 10px; padding: 11px; text-align: center; }
+        .ref-stat-val { font-size: 1rem; font-weight: 900; color: var(--text-dark); }
+        .ref-stat-lbl { font-size: 0.62rem; color: #999; margin-top: 2px; }
+
+        /* ── PANDIT POPUP ── */
+        #pandit-popup { position: fixed; bottom: 85px; left: 20px; background: white; padding: 11px 32px 11px 14px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 9px; z-index: 999; border: 1px solid #eee; transform: translateX(-150%); transition: transform 0.5s ease-out; }
+        #pandit-popup a { text-decoration: none; display: flex; align-items: center; gap: 9px; }
+        .online-dot { width: 10px; height: 10px; background: var(--whatsapp-green); border-radius: 50%; position: relative; }
+        .online-dot::after { content: ''; position: absolute; width: 100%; height: 100%; background: var(--whatsapp-green); border-radius: 50%; animation: pulse-green 1.5s infinite; }
+        .popup-text { font-size: 0.83rem; font-weight: 700; color: #444; }
+        .close-popup { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); font-size: 1.2rem; color: #aaa; cursor: pointer; padding: 5px; line-height: 1; }
+
+        /* ── WHATSAPP FLOAT ── */
+        .whatsapp-float { position: fixed; bottom: 20px; left: 20px; background: var(--whatsapp-green); color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; text-decoration: none; z-index: 1000; box-shadow: 2px 4px 10px rgba(0,0,0,0.2); }
+
+        footer { padding: 28px; background: #222; color: #fff; text-align: center; }
+
+        @keyframes pulse-orange { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes pulse-green { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2.5); opacity: 0; } }
+
+        /* Overlay backdrop for cart */
+        #cart-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); z-index: 1999; }
+        #cart-overlay.active { display: block; }
+    </style>
+</head>
+<body>
+
+<div id="cart-toast">✅ Item added!</div>
+
+<!-- FREE GIFT PROGRESS BAR -->
+<div id="free-gift-bar">
+    <div class="gift-bar-inner">
+        <div class="gift-bar-text" id="gift-text">🎁 Add ₹999 more for a FREE Rudraksha Bracelet!</div>
+        <div class="gift-progress-track"><div class="gift-progress-fill" id="gift-fill" style="width:0%"></div></div>
+    </div>
+    <button class="gift-close" onclick="document.getElementById('free-gift-bar').classList.add('hidden')">✕</button>
+</div>
+
+<!-- PROMO BANNER -->
+<div class="promo-banner" id="banner-bg">
+    <div id="carousel-text" class="slide-in">Confused what to wear? ✍️ <a href="kundali-service.html">Get Handwritten Kundli @ ₹251</a></div>
+</div>
+
+<!-- HEADER -->
+<header>
+    <a href="index.html" class="logo">AstroTouch</a>
+    <div class="header-right">
+        <nav class="nav-links">
+            <a href="#products" class="active">Shop</a>
+            <a href="kundali-service.html">Astrology</a>
+        </nav>
+        <div class="cart-icon-container" id="cart-icon-ui" onclick="toggleCart()">
+            <span style="font-size:1.4rem">🛒</span>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </div>
+</header>
+
+<!-- CART OVERLAY -->
+<div id="cart-overlay" onclick="toggleCart()"></div>
+
+<!-- CART DRAWER -->
+<div id="cart-drawer">
+    <!-- Cart View -->
+    <div id="cart-view-container" style="display:flex;flex-direction:column;height:100%">
+        <div class="cart-header">
+            <h3 style="font-size:1rem">Your Cart</h3>
+            <span style="cursor:pointer;font-weight:bold;font-size:1.2rem" onclick="toggleCart()">✕</span>
+        </div>
+        <div class="cart-items" id="cart-items-list">
+            <p style="text-align:center;color:#888;margin-top:20px">Cart is empty</p>
+        </div>
+        <div class="cart-footer" id="cart-footer-ui">
+            <div class="total-row">
+                <span class="total-label">Total Amount:</span>
+                <span class="total-price" id="cart-total">₹0</span>
+            </div>
+            <button class="buy-now-btn" style="width:100%;padding:12px;margin-bottom:9px" onclick="showCheckout()">Proceed to Checkout</button>
+            <p style="text-align:center;font-size:0.7rem;color:#999;cursor:pointer" onclick="clearCart()">Clear All Items</p>
+        </div>
+    </div>
+
+    <!-- Checkout View -->
+    <div id="checkout-view-container" style="display:none;flex-direction:column;height:100%">
+        <div class="cart-header">
+            <button onclick="showCart()" style="background:none;border:none;color:var(--primary-orange);font-weight:bold;cursor:pointer;font-size:0.9rem">← Back</button>
+            <h3 style="font-size:1rem">Checkout</h3>
+            <span></span>
+        </div>
+        <div class="cart-items" style="padding-top:10px">
+            <form class="checkout-form" id="orderForm" novalidate>
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="custName" placeholder="Enter your full name"
+                        oninput="liveValidate('custName','err-name','tick-name', v => v.trim().length >= 2, 'Please enter your full name')"
+                        onblur="liveValidate('custName','err-name','tick-name', v => v.trim().length >= 2, 'Please enter your full name')">
+                    <span class="field-tick" id="tick-name">✓</span>
+                    <span class="field-error" id="err-name">Please enter your full name</span>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="custPhone" placeholder="10-digit mobile number" maxlength="10"
+                        oninput="this.value=this.value.replace(/\D/g,''); liveValidate('custPhone','err-phone','tick-phone', v => /^[6-9]\d{9}$/.test(v.trim()), 'Enter valid 10-digit number (starts with 6-9)')"
+                        onblur="liveValidate('custPhone','err-phone','tick-phone', v => /^[6-9]\d{9}$/.test(v.trim()), 'Enter valid 10-digit number (starts with 6-9)')">
+                    <span class="field-tick" id="tick-phone">✓</span>
+                    <span class="field-error" id="err-phone">Enter valid 10-digit number (starts with 6-9)</span>
+                </div>
+                <!-- ADDRESS SECTION HEADER -->
+                <div style="margin-top:2px;margin-bottom:-4px">
+                    <span style="font-size:0.68rem;font-weight:800;color:#FF6B00;text-transform:uppercase;letter-spacing:1px">📍 Delivery Address</span>
+                </div>
+
+                <div class="form-group">
+                    <label>House / Flat No. *</label>
+                    <input type="text" id="custHouseNo" placeholder="e.g. Flat 4B, Building Shree Sai"
+                        oninput="liveValidate('custHouseNo','err-houseNo','tick-houseNo', v => v.trim().length >= 1, 'Please enter your house / flat number')"
+                        onblur="liveValidate('custHouseNo','err-houseNo','tick-houseNo', v => v.trim().length >= 1, 'Please enter your house / flat number')">
+                    <span class="field-tick" id="tick-houseNo">✓</span>
+                    <span class="field-error" id="err-houseNo">Please enter your house / flat number</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Street / Area *</label>
+                    <input type="text" id="custStreet" placeholder="e.g. MG Road, Near Bus Stand"
+                        oninput="liveValidate('custStreet','err-street','tick-street', v => v.trim().length >= 3, 'Please enter your street / area')"
+                        onblur="liveValidate('custStreet','err-street','tick-street', v => v.trim().length >= 3, 'Please enter your street / area')">
+                    <span class="field-tick" id="tick-street">✓</span>
+                    <span class="field-error" id="err-street">Please enter your street / area</span>
+                </div>
+
+                <div class="form-group">
+                    <label>Landmark <span style="font-weight:400;color:#aaa">(Optional)</span></label>
+                    <input type="text" id="custLandmark" placeholder="e.g. Near Ganesh Temple, Opp. Post Office">
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" id="custCity" placeholder="e.g. Pune"
+                            oninput="liveValidate('custCity','err-city','tick-city', v => v.trim().length >= 2, 'Enter your city')"
+                            onblur="liveValidate('custCity','err-city','tick-city', v => v.trim().length >= 2, 'Enter your city')">
+                        <span class="field-tick" id="tick-city">✓</span>
+                        <span class="field-error" id="err-city">Enter your city</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Pincode *</label>
+                        <input type="text" id="custPin" placeholder="6-digit" maxlength="6"
+                            oninput="this.value=this.value.replace(/\D/g,''); liveValidate('custPin','err-pin','tick-pin', v => /^\d{6}$/.test(v.trim()), 'Enter valid 6-digit pincode')"
+                            onblur="liveValidate('custPin','err-pin','tick-pin', v => /^\d{6}$/.test(v.trim()), 'Enter valid 6-digit pincode')">
+                        <span class="field-tick" id="tick-pin">✓</span>
+                        <span class="field-error" id="err-pin">Enter valid 6-digit pincode</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>State *</label>
+                    <select id="custState"
+                        onchange="liveValidate('custState','err-state','tick-state', v => v !== '', 'Please select your state')">
+                        <option value="">— Select State —</option>
+                        <option>Andhra Pradesh</option><option>Arunachal Pradesh</option>
+                        <option>Assam</option><option>Bihar</option><option>Chhattisgarh</option>
+                        <option>Goa</option><option>Gujarat</option><option>Haryana</option>
+                        <option>Himachal Pradesh</option><option>Jharkhand</option>
+                        <option>Karnataka</option><option>Kerala</option>
+                        <option>Madhya Pradesh</option><option selected>Maharashtra</option>
+                        <option>Manipur</option><option>Meghalaya</option><option>Mizoram</option>
+                        <option>Nagaland</option><option>Odisha</option><option>Punjab</option>
+                        <option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option>
+                        <option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option>
+                        <option>Uttarakhand</option><option>West Bengal</option>
+                        <option>Delhi</option><option>Jammu & Kashmir</option>
+                        <option>Ladakh</option><option>Puducherry</option>
+                        <option>Chandigarh</option><option>Dadra & Nagar Haveli</option>
+                        <option>Daman & Diu</option><option>Lakshadweep</option>
+                        <option>Andaman & Nicobar</option>
+                    </select>
+                    <span class="field-tick" id="tick-state">✓</span>
+                    <span class="field-error" id="err-state">Please select your state</span>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <input type="hidden" id="payMethod" value="COD">
+                    <div class="pay-options">
+                        <div class="pay-card active" id="pay-cod" onclick="selectPayment('COD')">
+                            <span class="pay-icon">💵</span>
+                            <span class="pay-name">Cash on Delivery</span>
+                            <span class="pay-check" id="chk-cod">✓</span>
+                        </div>
+                        <div class="pay-card" id="pay-upi" onclick="selectPayment('UPI')">
+                            <img src="Upi.jpg" class="pay-logo" alt="UPI">
+                            <span class="pay-name">UPI <span class="pay-discount">5% OFF</span></span>
+                            <span class="pay-check" id="chk-upi" style="display:none">✓</span>
+                        </div>
+                    </div>
+                    <div class="upi-logos" id="upi-logos" style="display:none">
+                        <div class="upi-logo-item">
+                            <img src="Googlepay.jpg" alt="Google Pay">
+                            <span>GPay</span>
+                        </div>
+                        <div class="upi-logo-item">
+                            <img src="Phonepay.jpg" alt="PhonePe">
+                            <span>PhonePe</span>
+                        </div>
+                        <div class="upi-logo-item">
+                            <img src="Paytm.jpg" alt="Paytm">
+                            <span>Paytm</span>
+                        </div>
+                        <div class="upi-logo-item">
+                            <img src="Upi.jpg" alt="UPI">
+                            <span>Any UPI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group" id="upi-field" style="display:none">
+                    <label>UPI ID *</label>
+                    <input type="text" id="upiId" placeholder="yourname@upi or 9876543210@ybl"
+                        oninput="liveValidate('upiId','err-upi','tick-upi', v => /^[\w.\-+]+@[\w]+$/.test(v.trim()), 'Enter valid UPI ID (e.g. name@upi)')"
+                        onblur="liveValidate('upiId','err-upi','tick-upi', v => /^[\w.\-+]+@[\w]+$/.test(v.trim()), 'Enter valid UPI ID (e.g. name@upi)')">
+                    <span class="field-tick" id="tick-upi">✓</span>
+                    <span class="field-error" id="err-upi">Enter valid UPI ID (e.g. name@upi or 9876543210@ybl)</span>
+                </div>
+                <div class="discount-note" id="upi-discount-note">🎉 You'll save 5% extra with online payment!</div>
+
+                <!-- COUPON CODE — scrolls with form -->
+                <div class="coupon-box" style="margin-top:14px">
+                    <div class="coupon-row">
+                        <span class="coupon-icon">🏷️</span>
+                        <input type="text" id="couponInput" class="coupon-input" placeholder="Enter coupon code"
+                            oninput="this.value=this.value.toUpperCase()">
+                        <button type="button" class="coupon-apply-btn" onclick="applyCoupon()">Apply</button>
+                    </div>
+                    <div class="coupon-msg" id="coupon-msg"></div>
+                    <div class="coupon-chips">
+                        <span class="coupon-chip" onclick="prefillCoupon('FIRST50')">FIRST50</span>
+                        <span class="coupon-chip" onclick="prefillCoupon('ASTRO20')">ASTRO20</span>
+                        <span class="coupon-chip" onclick="prefillCoupon('DIVINE10')">DIVINE10</span>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="cart-footer" style="padding:0;background:none;border:none;">
+
+            <!-- ORDER SUMMARY -->
+            <div class="order-summary">
+                <div class="summary-row">
+                    <span class="summary-label">Subtotal</span>
+                    <span class="summary-val" id="sum-subtotal">₹0</span>
+                </div>
+                <div class="summary-row" id="row-upi-disc" style="display:none">
+                    <span class="summary-label" style="color:#2e7d32">UPI Discount (5%)</span>
+                    <span class="summary-val" style="color:#2e7d32" id="sum-upi-disc">−₹0</span>
+                </div>
+                <div class="summary-row" id="row-coupon-disc" style="display:none">
+                    <span class="summary-label" style="color:#2e7d32">Coupon (<span id="applied-coupon-label"></span>)</span>
+                    <span class="summary-val" style="color:#2e7d32" id="sum-coupon-disc">−₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span class="summary-label">🚚 Shipping</span>
+                    <span class="summary-val" id="sum-shipping"><span style="color:#2e7d32;font-weight:800">FREE</span></span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row summary-grand">
+                    <span>Grand Total</span>
+                    <span id="sum-grand">₹0</span>
+                </div>
+                <div class="summary-savings" id="sum-savings" style="display:none">
+                    🎉 You're saving <strong id="savings-amount">₹0</strong> on this order!
+                </div>
+            </div>
+
+            <button class="buy-now-btn" style="width:100%;padding:13px;font-size:0.92rem;margin-top:4px" onclick="placeOrder()">
+                Place Order via WhatsApp 📲
+            </button>
+        </div>
+    </div>
+
+    <!-- Success View -->
+    <div id="success-view-container" style="display:none;text-align:center;margin-top:50px">
+        <div style="font-size:3.5rem">🎉</div>
+        <h3 style="margin-top:12px">Order Placed!</h3>
+        <p style="font-size:0.8rem;color:#666;margin:14px 0">Redirecting you to WhatsApp to confirm...</p>
+        <button class="buy-now-btn" onclick="closeCart();showCart()">Continue Shopping</button>
+    </div>
+</div>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+    <div class="trust-item"><span>📜</span><span class="trust-text">LAB CERTIFIED</span></div>
+    <div class="trust-item"><span>🕉️</span><span class="trust-text">ENERGIZED</span></div>
+    <div class="trust-item"><span>🚫</span><span class="trust-text">NO AI REPORTS</span></div>
+    <div class="trust-item"><span>🚚</span><span class="trust-text">FREE SHIPPING ₹500+</span></div>
+</div>
+
+<!-- PANDIT HERO -->
+<section class="pandit-consultation-hero">
+    <div class="no-ai-badge">Strictly No AI Reports</div>
+    <h2>Real Problems. Real Pandit.<br>Real Handwritten Solutions.</h2>
+    <p>Talk to our expert Pandit and get your personalized Kundali handwritten & explained at just ₹251.</p>
+    <a href="kundali-service.html" class="btn-pandit">Consult with Real Pandit ✍️</a>
+</section>
+
+<!-- CATEGORY STRIP -->
+<div class="category-container">
+    <div class="category-item" onclick="scrollToCategory('RudrakshaSection')">
+        <div class="category-img-wrapper"><img src="Rudraksha.jpg" alt="Rudraksha" onerror="this.parentElement.innerHTML='<span style=font-size:1.9rem>📿</span>'"></div>
+        <span class="category-name">Rudraksha</span>
+    </div>
+    <div class="category-item" onclick="scrollToCategory('KarungaliSection')">
+        <div class="category-img-wrapper"><img src="Karungali.jpg" alt="Karungali" onerror="this.parentElement.innerHTML='<span style=font-size:1.9rem>🖤</span>'"></div>
+        <span class="category-name">Karungali</span>
+    </div>
+    <div class="category-item" onclick="scrollToCategory('PyriteSection')">
+        <div class="category-img-wrapper"><img src="Pyrite.jpg" alt="Pyrite" onerror="this.parentElement.innerHTML='<span style=font-size:1.9rem>✨</span>'"></div>
+        <span class="category-name">Pyrite</span>
+    </div>
+    <div class="category-item" onclick="scrollToCategory('SandalwoodSection')">
+        <div class="category-img-wrapper"><img src="Sandalwood.jpg" alt="Sandalwood" onerror="this.parentElement.innerHTML='<span style=font-size:1.9rem>🪵</span>'"></div>
+        <span class="category-name">Sandalwood</span>
+    </div>
+    <div class="category-item" onclick="scrollToCategory('TigerEyeSection')">
+        <div class="category-img-wrapper"><img src="Tigereye.jpg" alt="Tigereye" onerror="this.parentElement.innerHTML='<span style=font-size:1.9rem>🐯</span>'"></div>
+        <span class="category-name">Tiger Eye</span>
+    </div>
+    <div class="category-item" onclick="scrollToCategory('SphatikSection')">
+        <div class="category-img-wrapper"><img src="Sphatik.jpg" alt="Sphatik" onerror="this.parentElement.innerHTML='<span style=font-size:1.9rem>💎</span>'"></div>
+        <span class="category-name">Sphatik</span>
+    </div>
+    <div class="category-item" onclick="scrollToCategory('AmethystSection')">
+        <div class="category-img-wrapper"><img src="Amethyst.jpg" alt="Amethyst" onerror="this.parentElement.innerHTML='<span style=font-size:1.9rem>💜</span>'"></div>
+        <span class="category-name">Amethyst</span>
+    </div>
+    <div class="category-item" onclick="scrollToCategory('RoseQuartzSection')">
+        <div class="category-img-wrapper"><img src="Rose_Quartz.jpg" alt="Rose Quartz" onerror="this.parentElement.innerHTML='<span style=font-size:1.9rem>🌸</span>'"></div>
+        <span class="category-name">Rose Quartz</span>
+    </div>
+</div>
+
+<!-- BEST SELLERS -->
+<section class="product-section" id="products">
+    <h2 class="section-title">Best Sellers with Certificates</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="1" data-name="5 Mukhi Rudraksha" data-price="1299">
+            <span class="cert-tag">CERTIFIED</span>
+            <img src="images.jpeg" alt="Rudraksha" class="product-img" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'100\' height=\'100\'><rect fill=\'%23fff8f0\' width=\'100\' height=\'100\'/><text y=\'55\' x=\'50\' text-anchor=\'middle\' font-size=\'40\'>📿</text></svg>'">
+            <h3 style="font-size:0.8rem">5 Mukhi Rudraksha</h3>
+            <span style="font-weight:bold;color:var(--primary-orange)">₹1,299</span>
+            <div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div>
+            <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add to Cart</button>
+            <button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button>
+        </div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="2" data-name="Karungali Mala" data-price="1250">
+            <span class="cert-tag">ORIGINAL</span>
+            <img src="images.jpeg" alt="Karungali" class="product-img">
+            <h3 style="font-size:0.8rem">Karungali Mala</h3>
+            <span style="font-weight:bold;color:var(--primary-orange)">₹1,250</span>
+            <div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div>
+            <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add to Cart</button>
+            <button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button>
+        </div>
+    </div>
+</section>
+
+<!-- 🔥 COMBO DEALS -->
+<section class="combo-section">
+    <h2 class="section-title" style="padding:0 0 4px">🔥 Combo Deals</h2>
+    <div id="combo-list"></div>
+</section>
+
+<!-- ⭐ CUSTOMER REVIEWS -->
+<section class="reviews-section">
+    <div class="reviews-header">
+        <div>
+            <h2 style="font-size:1.05rem">⭐ Customer Reviews</h2>
+            <div class="reviews-rating">4.9 · 1,200+ verified reviews</div>
+        </div>
+        <div class="reviews-nav">
+            <button class="review-nav-btn" onclick="shiftReview(-1)">‹</button>
+            <button class="review-nav-btn active-btn" onclick="shiftReview(1)">›</button>
+        </div>
+    </div>
+    <div class="reviews-track-wrap" id="reviews-track"></div>
+    <div class="review-dots" id="review-dots"></div>
+</section>
+
+<!-- 🎁 REFERRAL BANNER -->
+<div class="referral-banner" onclick="openReferral()">
+    <div class="referral-banner-top">
+        <div>
+            <div class="referral-title">🎁 Refer & Earn Rewards</div>
+            <div class="referral-subtitle">Give ₹50 off · Get ₹100 wallet cash</div>
+        </div>
+        <div class="referral-tag">TAP TO VIEW</div>
+    </div>
+    <div class="referral-code-row">
+        <span class="referral-code" id="ref-code-preview">ASTRO·····</span>
+        <button class="referral-copy-btn" onclick="event.stopPropagation();copyCode()">📋 Copy</button>
+    </div>
+</div>
+
+<!-- RASHI SECTION -->
+<h2 style="font-size:1.05rem;padding:8px 16px 4px">Stones Based on Rashi</h2>
+<div class="category-container">
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Aries'"><div class="category-img-wrapper"><span class="rashi-icon">♈</span></div><span class="category-name">Aries (मेष)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Taurus'"><div class="category-img-wrapper"><span class="rashi-icon">♉</span></div><span class="category-name">Taurus (वृषभ)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Gemini'"><div class="category-img-wrapper"><span class="rashi-icon">♊</span></div><span class="category-name">Gemini (मिथुन)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Cancer'"><div class="category-img-wrapper"><span class="rashi-icon">♋</span></div><span class="category-name">Cancer (कर्क)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Leo'"><div class="category-img-wrapper"><span class="rashi-icon">♌</span></div><span class="category-name">Leo (सिंह)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Virgo'"><div class="category-img-wrapper"><span class="rashi-icon">♍</span></div><span class="category-name">Virgo (कन्या)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Libra'"><div class="category-img-wrapper"><span class="rashi-icon">♎</span></div><span class="category-name">Libra (तुला)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Scorpio'"><div class="category-img-wrapper"><span class="rashi-icon">♏</span></div><span class="category-name">Scorpio (वृश्चिक)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Sagittarius'"><div class="category-img-wrapper"><span class="rashi-icon">♐</span></div><span class="category-name">Sagittarius (धनु)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Capricorn'"><div class="category-img-wrapper"><span class="rashi-icon">♑</span></div><span class="category-name">Capricorn (मकर)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Aquarius'"><div class="category-img-wrapper"><span class="rashi-icon">♒</span></div><span class="category-name">Aquarius (कुंभ)</span></div>
+    <div class="category-item" onclick="window.location.href='Rashi.html?sign=Pisces'"><div class="category-img-wrapper"><span class="rashi-icon">♓</span></div><span class="category-name">Pisces (मीन)</span></div>
+</div>
+
+<!-- HEALING STONES -->
+<section class="product-section">
+    <h2 class="section-title">Healing Stones</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="3" data-name="Golden Pyrite Cluster" data-price="850">
+            <img src="images.jpeg" alt="Pyrite" class="product-img">
+            <h3 style="font-size:0.8rem">Golden Pyrite Cluster</h3>
+            <span style="font-weight:bold;color:var(--primary-orange)">₹850</span>
+            <div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div>
+            <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add to Cart</button>
+            <button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button>
+        </div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="4" data-name="Amethyst Bracelet" data-price="599">
+            <img src="images.jpeg" alt="Amethyst" class="product-img">
+            <h3 style="font-size:0.8rem">Amethyst Bracelet</h3>
+            <span style="font-weight:bold;color:var(--primary-orange)">₹599</span>
+            <div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div>
+            <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add to Cart</button>
+            <button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button>
+        </div>
+    </div>
+</section>
+
+<!-- RUDRAKSHA COLLECTION -->
+<section class="product-section" id="RudrakshaSection">
+    <h2 class="section-title">Astro Rudraksha Collection</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="5" data-name="3 Mukhi Rudraksha" data-price="499"><img src="3mukhi.png" alt="3 Mukhi" class="product-img"><h3 style="font-size:0.8rem">3 Mukhi Rudraksha</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹999</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="6" data-name="5 Mukhi Rudraksha" data-price="499"><img src="5mukhi.png" alt="5 Mukhi" class="product-img"><h3 style="font-size:0.8rem">5 Mukhi Rudraksha</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹999</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="7" data-name="7 Mukhi Rudraksha" data-price="599"><img src="7mukhi.png" alt="7 Mukhi" class="product-img"><h3 style="font-size:0.8rem">7 Mukhi Rudraksha</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1099</span>₹599</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="8" data-name="5 Mukhi Rudraksha Bracelet" data-price="799"><img src="5mukhibracelet.png" alt="5 Mukhi Bracelet" class="product-img"><h3 style="font-size:0.8rem">5 Mukhi Rudraksha Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1399</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="9" data-name="7 Mukhi Rudraksha Bracelet" data-price="799"><img src="5mukhibracelet.png" alt="7 Mukhi Bracelet" class="product-img"><h3 style="font-size:0.8rem">7 Mukhi Rudraksha Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1399</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="10" data-name="3 Mukhi Rudraksha Bracelet" data-price="799"><img src="5mukhibracelet.png" alt="3 Mukhi Bracelet" class="product-img"><h3 style="font-size:0.8rem">3 Mukhi Rudraksha Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1399</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+    </div>
+</section>
+
+<!-- KARUNGALI -->
+<section class="product-section" id="KarungaliSection">
+    <h2 class="section-title">Karungali Collection</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="11" data-name="108+1 Divya Karungali Mala" data-price="799"><img src="Karungalimala.png" alt="Karungali Mala" class="product-img"><h3 style="font-size:0.8rem">108+1 Divya Karungali Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1499</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="12" data-name="Karungali Bracelet" data-price="499"><img src="Karungalibracelet.png" alt="Karungali Bracelet" class="product-img"><h3 style="font-size:0.8rem">Karungali Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹999</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="13" data-name="Silver Plated Karungali Mala" data-price="899"><img src="Silverkarungalimala.png" alt="Silver Karungali Mala" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Karungali Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1599</span>₹899</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="14" data-name="Silver Plated Karungali Bracelet" data-price="499"><img src="Silverkarungalibracelet.png" alt="Silver Karungali Bracelet" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Karungali Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹899</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+    </div>
+</section>
+
+<!-- PYRITE -->
+<section class="product-section" id="PyriteSection">
+    <h2 class="section-title">Pyrite Collection</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="15" data-name="108+1 Divya Pyrite Mala" data-price="799"><img src="Karungalimala.png" alt="Pyrite Mala" class="product-img"><h3 style="font-size:0.8rem">108+1 Divya Pyrite Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1499</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="16" data-name="Pyrite Bracelet" data-price="499"><img src="Karungalibracelet.png" alt="Pyrite Bracelet" class="product-img"><h3 style="font-size:0.8rem">Pyrite Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹999</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="17" data-name="Silver Plated Pyrite Mala" data-price="899"><img src="Silverkarungalimala.png" alt="Silver Pyrite Mala" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Pyrite Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1599</span>₹899</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="18" data-name="Silver Plated Pyrite Bracelet" data-price="499"><img src="Silverkarungalibracelet.png" alt="Silver Pyrite Bracelet" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Pyrite Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹899</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+    </div>
+</section>
+
+<!-- SANDALWOOD -->
+<section class="product-section" id="SandalwoodSection">
+    <h2 class="section-title">Sandalwood Collection</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="19" data-name="108+1 Divya Sandalwood Mala" data-price="799"><img src="Karungalimala.png" alt="Sandalwood Mala" class="product-img"><h3 style="font-size:0.8rem">108+1 Divya Sandalwood Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1499</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="20" data-name="Sandalwood Bracelet" data-price="499"><img src="Karungalibracelet.png" alt="Sandalwood Bracelet" class="product-img"><h3 style="font-size:0.8rem">Sandalwood Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹999</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="21" data-name="Silver Plated Sandalwood Mala" data-price="899"><img src="Silverkarungalimala.png" alt="Silver Sandalwood Mala" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Sandalwood Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1599</span>₹899</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="22" data-name="Silver Plated Sandalwood Bracelet" data-price="499"><img src="Silverkarungalibracelet.png" alt="Silver Sandalwood Bracelet" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Sandalwood Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹899</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+    </div>
+</section>
+
+<!-- TIGER EYE -->
+<section class="product-section" id="TigerEyeSection">
+    <h2 class="section-title">Tiger Eye Collection</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="23" data-name="108+1 Divya Tiger Eye Mala" data-price="799"><img src="Karungalimala.png" alt="Tiger Eye Mala" class="product-img"><h3 style="font-size:0.8rem">108+1 Divya Tiger Eye Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1499</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="24" data-name="Tiger Eye Bracelet" data-price="499"><img src="Karungalibracelet.png" alt="Tiger Eye Bracelet" class="product-img"><h3 style="font-size:0.8rem">Tiger Eye Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹999</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="25" data-name="Silver Plated Tiger Eye Mala" data-price="899"><img src="Silverkarungalimala.png" alt="Silver Tiger Eye Mala" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Tiger Eye Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1599</span>₹899</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="26" data-name="Silver Plated Tiger Eye Bracelet" data-price="499"><img src="Silverkarungalibracelet.png" alt="Silver Tiger Eye Bracelet" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Tiger Eye Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹899</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+    </div>
+</section>
+
+<!-- SPHATIK -->
+<section class="product-section" id="SphatikSection">
+    <h2 class="section-title">Sphatik Collection</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="27" data-name="108+1 Divya Sphatik Mala" data-price="799"><img src="Karungalimala.png" alt="Sphatik Mala" class="product-img"><h3 style="font-size:0.8rem">108+1 Divya Sphatik Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1499</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="28" data-name="Sphatik Bracelet" data-price="499"><img src="Karungalibracelet.png" alt="Sphatik Bracelet" class="product-img"><h3 style="font-size:0.8rem">Sphatik Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹999</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="29" data-name="Silver Plated Sphatik Mala" data-price="899"><img src="Silverkarungalimala.png" alt="Silver Sphatik Mala" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Sphatik Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1599</span>₹899</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="30" data-name="Silver Plated Sphatik Bracelet" data-price="499"><img src="Silverkarungalibracelet.png" alt="Silver Sphatik Bracelet" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Sphatik Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹899</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+    </div>
+</section>
+
+<!-- AMETHYST -->
+<section class="product-section" id="AmethystSection">
+    <h2 class="section-title">Amethyst Collection</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="31" data-name="108+1 Divya Amethyst Mala" data-price="799"><img src="Karungalimala.png" alt="Amethyst Mala" class="product-img"><h3 style="font-size:0.8rem">108+1 Divya Amethyst Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1499</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="32" data-name="Amethyst Bracelet" data-price="499"><img src="Karungalibracelet.png" alt="Amethyst Bracelet" class="product-img"><h3 style="font-size:0.8rem">Amethyst Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹999</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="33" data-name="Silver Plated Amethyst Mala" data-price="899"><img src="Silverkarungalimala.png" alt="Silver Amethyst Mala" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Amethyst Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1599</span>₹899</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="34" data-name="Silver Plated Amethyst Bracelet" data-price="499"><img src="Silverkarungalibracelet.png" alt="Silver Amethyst Bracelet" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Amethyst Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹899</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+    </div>
+</section>
+
+<!-- ROSE QUARTZ -->
+<section class="product-section" id="RoseQuartzSection">
+    <h2 class="section-title">Rose Quartz Collection</h2>
+    <div class="grid">
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="35" data-name="108+1 Divya Rose Quartz Mala" data-price="799"><img src="Karungalimala.png" alt="Rose Quartz Mala" class="product-img"><h3 style="font-size:0.8rem">108+1 Divya Rose Quartz Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1499</span>₹799</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="36" data-name="Rose Quartz Bracelet" data-price="499"><img src="Karungalibracelet.png" alt="Rose Quartz Bracelet" class="product-img"><h3 style="font-size:0.8rem">Rose Quartz Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹999</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="37" data-name="Silver Plated Rose Quartz Mala" data-price="899"><img src="Silverkarungalimala.png" alt="Silver Rose Quartz Mala" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Rose Quartz Mala</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹1599</span>₹899</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+        <div class="card" style="cursor:pointer" onclick="openPD(this)" data-id="38" data-name="Silver Plated Rose Quartz Bracelet" data-price="499"><img src="Silverkarungalibracelet.png" alt="Silver Rose Quartz Bracelet" class="product-img"><h3 style="font-size:0.8rem">Silver Plated Rose Quartz Bracelet</h3><span style="font-weight:bold;color:var(--primary-orange)"><span class="old-price">₹899</span>₹499</span><div class="qty-picker"><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,-1)">−</button><span class="qty-val">1</span><button class="qty-btn" onclick="event.stopPropagation();changeQty(this,1)">+</button></div><button class="add-cart-btn" onclick="event.stopPropagation();addToCart(this)">Add</button><button class="buy-now-btn" onclick="event.stopPropagation();addToCart(this);showCheckout()">Buy Now</button></div>
+    </div>
+</section>
+
+<!-- PRODUCT DETAIL MODAL -->
+<div id="pd-overlay" onclick="closePD()"></div>
+<div id="pd-sheet">
+    <div class="pd-handle" id="pd-handle"></div>
+    <div class="pd-carousel">
+        <button type="button" class="pd-arrow left" onclick="event.stopPropagation();pdSlide(-1)">&#8249;</button>
+        <div class="pd-slides" id="pd-slides"></div>
+        <button type="button" class="pd-arrow right" onclick="event.stopPropagation();pdSlide(1)">&#8250;</button>
+    </div>
+    <div class="pd-dots" id="pd-dots"></div>
+    <div class="pd-body">
+        <span class="pd-badge" id="pd-badge">✓ LAB CERTIFIED</span>
+        <div class="pd-name" id="pd-name"></div>
+        <div class="pd-price-row">
+            <span class="pd-price" id="pd-price"></span>
+            <span class="pd-old" id="pd-old"></span>
+            <span class="pd-save" id="pd-save"></span>
+        </div>
+        <div class="pd-desc" id="pd-desc"></div>
+        <hr class="pd-divider">
+        <div class="pd-highlights" id="pd-highlights"></div>
+    </div>
+    <div class="pd-actions">
+        <div class="pd-qty">
+            <button type="button" onclick="pdQty(-1)">−</button>
+            <span id="pd-qty-val">1</span>
+            <button type="button" onclick="pdQty(1)">+</button>
+        </div>
+        <button type="button" class="pd-add" onclick="pdAddCart()">Add to Cart</button>
+        <button type="button" class="pd-buy" onclick="pdBuyNow()">Buy Now ⚡</button>
+    </div>
+</div>
+
+<!-- PANDIT POPUP -->
+<div id="pandit-popup">
+    <a href="kundali-service.html">
+        <div class="online-dot"></div>
+        <span class="popup-text">Pandit Ji is Online Now</span>
+    </a>
+    <span class="close-popup" onclick="hidePopup()">×</span>
+</div>
+
+<!-- REFERRAL MODAL -->
+<div class="modal-overlay" id="referral-modal" onclick="if(event.target===this)closeReferral()">
+    <div class="modal-box">
+        <div class="modal-hdr">
+            <h3>🎁 Refer & Earn</h3>
+            <button class="modal-close" onclick="closeReferral()">×</button>
+        </div>
+        <div class="referral-hero">
+            <h2>Give ₹50 · Get ₹100</h2>
+            <p>Share your code. When a friend orders, you both win!</p>
+        </div>
+        <div class="referral-rewards">
+            <div class="reward-box"><div class="reward-amount">₹50</div><div class="reward-label">Your friend saves</div></div>
+            <div class="reward-box"><div class="reward-amount">₹100</div><div class="reward-label">You earn in wallet</div></div>
+        </div>
+        <div style="font-size:0.8rem;color:#888;text-align:center;margin-bottom:4px">Your Referral Code</div>
+        <div class="big-code" id="modal-ref-code">ASTRO·····</div>
+        <button onclick="copyCode()" style="width:100%;background:var(--primary-orange);color:#fff;border:none;border-radius:10px;padding:12px;font-size:0.9rem;font-weight:800;cursor:pointer;font-family:inherit;margin-bottom:14px" id="copy-big-btn">📋 Copy Code</button>
+        <div class="share-btns">
+            <button class="share-btn" style="background:#25D366" onclick="shareRef('whatsapp')">💬 WhatsApp</button>
+            <button class="share-btn" style="background:#0088CC" onclick="shareRef('telegram')">📨 Telegram</button>
+            <button class="share-btn" style="background:#E1306C" onclick="shareRef('instagram')">📸 Instagram</button>
+            <button class="share-btn" style="background:#555" onclick="shareRef('copy')">🔗 Copy Link</button>
+        </div>
+        <div class="ref-steps" style="margin-top:18px">
+            <div style="font-size:0.85rem;font-weight:800;color:#333;margin-bottom:10px">How it works</div>
+            <div class="ref-step"><div class="ref-step-num">1</div><div class="ref-step-text">Share your code with friends via WhatsApp or any platform</div></div>
+            <div class="ref-step"><div class="ref-step-num">2</div><div class="ref-step-text">Friend places first order using your code — they save ₹50</div></div>
+            <div class="ref-step"><div class="ref-step-num">3</div><div class="ref-step-text">₹100 is credited to your AstroTouch wallet automatically</div></div>
+        </div>
+        <div class="ref-stats">
+            <div class="ref-stat-box"><div class="ref-stat-val">0</div><div class="ref-stat-lbl">Friends Referred</div></div>
+            <div class="ref-stat-box"><div class="ref-stat-val">₹0</div><div class="ref-stat-lbl">Total Earned</div></div>
+            <div class="ref-stat-box"><div class="ref-stat-val">0</div><div class="ref-stat-lbl">Pending</div></div>
+        </div>
+        <div style="margin-top:14px;font-size:0.65rem;color:#bbb;line-height:1.6">
+            • Reward credited after friend's first order is delivered<br>
+            • Cannot be combined with other discount offers<br>
+            • AstroTouch reserves the right to modify terms at any time
+        </div>
+    </div>
+</div>
+
+<a href="https://wa.me/qr/ZDDISJRBL3SLG1" class="whatsapp-float">💬</a>
+
+<footer>
+    <p style="font-weight:bold;color:var(--primary-orange)">AstroTouch</p>
+    <p style="font-size:0.7rem;color:#aaa;margin-top:8px">The Touch of Divine Purity</p>
+    <p style="font-size:0.65rem;color:#555;margin-top:6px">© 2026 AstroTouch · All Rights Reserved</p>
+</footer>
+
+<script>
+// ── DATA ──
+const combos = [
+    {id:"c1",name:"Maha Dhan Yog Combo",price:1299,oldPrice:2799,items:["Rudraksha Mala","Pyrite Bracelet","Evil Eye Band"],benefit:"Attract wealth, protect energy & remove obstacles",badge:"BESTSELLER",badgeColor:"#E65100",emoji:"💰"},
+    {id:"c2",name:"Navagraha Protection Set",price:1599,oldPrice:3299,items:["9 Mukhi Rudraksha","Black Tourmaline Band","Sphatik Mala"],benefit:"Balance all 9 planets & shield from negative energies",badge:"TRENDING",badgeColor:"#5F259F",emoji:"🪐"},
+    {id:"c3",name:"Love & Harmony Bundle",price:999,oldPrice:1999,items:["Rose Quartz Bracelet","Amethyst Mala","Rose Quartz Necklace"],benefit:"Attract love, heal relationships & invite peace",badge:"HOT",badgeColor:"#D32F2F",emoji:"💕"},
+    {id:"c4",name:"7 Chakra Healing Kit",price:1199,oldPrice:2499,items:["7 Chakra Bracelet","Selenite Charging Plate","Sphatik Pendant"],benefit:"Align all 7 chakras for complete mind-body balance",badge:"NEW",badgeColor:"#2e7d32",emoji:"🌈"},
+    {id:"c5",name:"Money Magnet Fusion Band",price:799,oldPrice:1499,items:["Pyrite Band","Tiger Eye","Citrine","Aventurine"],benefit:"Manifest abundance & attract financial opportunities",badge:"HOT",badgeColor:"#D32F2F",emoji:"🧲"},
+    {id:"c6",name:"Starter Spiritual Kit",price:699,oldPrice:1299,items:["5 Mukhi Rudraksha","Karungali Bracelet","Evil Eye Keychain"],benefit:"Perfect beginners kit — certified & Pandit energized",badge:"GREAT VALUE",badgeColor:"#0277BD",emoji:"✨"}
+];
+
+const reviewsData = [
+    {id:1,name:"Priya S.",location:"Mumbai",rating:5,text:"Received my Karungali Mala beautifully packed with certificate. The Pandit's energization video was shared on WhatsApp — I felt the energy immediately!",product:"108+1 Karungali Mala",date:"Feb 2026",verified:true},
+    {id:2,name:"Ravi K.",location:"Chennai",rating:5,text:"Bought the Maha Dhan Yog Combo — within 3 weeks I got a salary hike! Product quality is top notch.",product:"Maha Dhan Yog Combo",date:"Jan 2026",verified:true},
+    {id:3,name:"Meera T.",location:"Pune",rating:5,text:"The Kundali consultation at ₹251 was life-changing. Pandit Ji explained everything clearly, no AI nonsense — real handwritten chart!",product:"Handwritten Kundali",date:"Feb 2026",verified:true},
+    {id:4,name:"Arjun M.",location:"Delhi",rating:4,text:"Very happy with my 5 Mukhi Rudraksha. Came with lab certificate and a small guide card. Fast delivery too!",product:"5 Mukhi Rudraksha",date:"Mar 2026",verified:true},
+    {id:5,name:"Sunita R.",location:"Hyderabad",rating:5,text:"Rose Quartz bracelet is gorgeous and genuinely feels calming. AstroTouch packaging is premium — perfect as a gift!",product:"Rose Quartz Bracelet",date:"Feb 2026",verified:true},
+    {id:6,name:"Deepak V.",location:"Bangalore",rating:5,text:"Ordered 7 Chakra Kit for my wife — she absolutely loves it. The Selenite plate was an unexpected bonus. Will order again!",product:"7 Chakra Healing Kit",date:"Jan 2026",verified:true}
+];
+
+// ── PROMO BANNER ──
+const bannerData = [
+    {text:'Confused what to wear? ✍️ <a href="kundali-service.html">Get Handwritten Kundli @ ₹251</a>',bg:'#FFF9E1',color:'#222',weight:'normal'},
+    {text:'Buy 1 Mala Get Bracelet FREE 🎁 <a href="kundali-service.html" style="color:#fff">Consult Pandit Now</a>',bg:'#D32F2F',color:'#ffffff',weight:'800'},
+    {text:'Get 50% Off on First Order 🔥 <a href="kundali-service.html" style="color:#fff">Claim via Kundli</a>',bg:'#000',color:'#ffffff',weight:'800'}
+];
+let bannerIdx = 0;
+const bannerBg = document.getElementById('banner-bg');
+const bannerText = document.getElementById('carousel-text');
+setInterval(() => {
+    bannerIdx = (bannerIdx+1) % bannerData.length;
+    const b = bannerData[bannerIdx];
+    bannerText.classList.remove('slide-in');
+    void bannerText.offsetWidth;
+    bannerBg.style.backgroundColor = b.bg;
+    bannerBg.style.color = b.color;
+    bannerText.style.fontWeight = b.weight;
+    bannerText.innerHTML = b.text;
+    bannerText.classList.add('slide-in');
+}, 3000);
+
+// ── REFERRAL CODE ──
+const referralCode = 'ASTRO' + Math.random().toString(36).substring(2,7).toUpperCase();
+document.getElementById('ref-code-preview').textContent = referralCode;
+document.getElementById('modal-ref-code').textContent = referralCode;
+
+function openReferral() { document.getElementById('referral-modal').classList.add('open'); }
+function closeReferral() { document.getElementById('referral-modal').classList.remove('open'); }
+function copyCode() {
+    navigator.clipboard?.writeText(referralCode).catch(()=>{});
+    const btn = document.getElementById('copy-big-btn');
+    btn.textContent = '✓ Copied!';
+    btn.style.background = '#2e7d32';
+    setTimeout(()=>{ btn.textContent='📋 Copy Code'; btn.style.background='var(--primary-orange)'; }, 2000);
+    const previewBtn = document.querySelector('.referral-copy-btn');
+    if(previewBtn){ previewBtn.textContent='✓'; setTimeout(()=>previewBtn.textContent='📋 Copy',2000); }
+}
+function shareRef(platform) {
+    const msg = encodeURIComponent(`Hey! Use my code *${referralCode}* on AstroTouch to get ₹50 off on certified Rudraksha, Karungali & more! 🕉️`);
+    const urls = { whatsapp:`https://wa.me/?text=${msg}`, telegram:`https://t.me/share/url?url=${encodeURIComponent('https://astrotouch.in')}&text=${msg}`, instagram:'https://www.instagram.com/', copy: null };
+    if(platform==='copy'){ navigator.clipboard?.writeText(`${referralCode} - https://astrotouch.in`); showToastMsg('🔗 Link copied!'); return; }
+    if(urls[platform]) window.open(urls[platform],'_blank');
+}
+
+// ── RENDER COMBOS ──
+const comboList = document.getElementById('combo-list');
+combos.forEach(c => {
+    const off = Math.round((1 - c.price/c.oldPrice)*100);
+    comboList.innerHTML += `
+    <div class="combo-card">
+        <div class="combo-inner">
+            <div class="combo-emoji">${c.emoji}</div>
+            <div class="combo-info">
+                <span class="combo-badge" style="background:${c.badgeColor}">${c.badge}</span>
+                <div class="combo-name">${c.name}</div>
+                <div class="combo-benefit">${c.benefit}</div>
+            </div>
+        </div>
+        <div class="combo-items">${c.items.map(i=>`<span class="combo-chip">${i}</span>`).join('')}</div>
+        <div class="combo-footer">
+            <div class="combo-prices">
+                <span class="combo-price-new">₹${c.price.toLocaleString()}</span>
+                <span class="combo-price-old">₹${c.oldPrice.toLocaleString()}</span>
+                <span class="combo-off">${off}% OFF</span>
+            </div>
+            <button class="combo-add-btn" onclick="addComboToCart('${c.id}','${c.name}',${c.price},'${c.emoji}')">Add Combo</button>
+        </div>
+    </div>`;
+});
+
+// ── RENDER REVIEWS ──
+let reviewIdx = 0;
+function renderReviews() {
+    const track = document.getElementById('reviews-track');
+    const dots = document.getElementById('review-dots');
+    const next = (reviewIdx+1) % reviewsData.length;
+    track.innerHTML = reviewsData.map((r,i) => {
+        const dimmed = (i !== reviewIdx && i !== next) ? ' dimmed' : '';
+        const show = (i === reviewIdx || i === next);
+        return show ? `<div class="review-card${dimmed}">
+            <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+            <div class="review-text">"${r.text}"</div>
+            <div class="review-author">
+                <div><div class="review-name">${r.name} · ${r.location}</div><div class="review-product">${r.product}</div></div>
+                <div style="text-align:right"><div class="review-meta">${r.date}</div>${r.verified?'<div class="verified-badge">✓ Verified</div>':''}</div>
+            </div>
+        </div>` : '';
+    }).join('');
+    dots.innerHTML = reviewsData.map((_,i) =>
+        `<div class="review-dot${i===reviewIdx?' active':''}" onclick="jumpReview(${i})"></div>`).join('');
+}
+function shiftReview(dir) { reviewIdx = (reviewIdx + dir + reviewsData.length) % reviewsData.length; renderReviews(); }
+function jumpReview(i) { reviewIdx = i; renderReviews(); }
+renderReviews();
+setInterval(() => shiftReview(1), 5000);
+
+// ── CART ──
+let cart = [];
+const FREE_GIFT_THRESHOLD = 999;
+
+// ═══════════════════════════════════════════
+// PRODUCT DATA — descriptions + extra images
+// ═══════════════════════════════════════════
+const PRODUCT_DATA = {
+  "1": {
+    desc: "Our 5 Mukhi Rudraksha is sourced directly from the sacred forests of Nepal and Java, hand-picked by experienced collectors. It represents Lord Shiva in his Kalagni form and is considered the most auspicious bead for spiritual seekers. Wearing it regularly calms the mind, reduces stress, and balances the Panchamahabhuta (five elements) within the body. Each bead is lab-tested for authenticity and energized by our in-house Pandit with Vedic mantras before dispatch. Perfect for daily wear or pooja rituals.",
+    highlights: ["🕉️ Vedic Energized","📜 Lab Certified","🌿 100% Natural","📿 Nepal Origin","✋ Handpicked"],
+    images: ["images.jpeg","Demo.jpg","Demo.jpg"],
+    badge: "✓ BEST SELLER", oldPrice: ""
+  },
+  "2": {
+    desc: "The Karungali Mala is crafted from the rare Ebony wood (Karungali) which is known for its powerful protective and grounding energy. This 108+1 bead mala is traditionally used for Japa meditation and is especially effective for removing negative energy and evil eye. The wood is hand-polished to a smooth finish without any chemical treatment, preserving its natural healing vibration. Each mala is blessed by our Pandit before packing.",
+    highlights: ["🛡️ Protective Energy","🙏 Japa Mala","🌳 Pure Ebony Wood","✨ Evil Eye Shield","📦 Gift Ready"],
+    images: ["images.jpeg","Demo.jpg","Demo.jpg"],
+    badge: "✓ ORIGINAL", oldPrice: ""
+  },
+  "3": {
+    desc: "Pyrite, known as the 'Stone of Luck and Prosperity', is a powerful crystal that attracts wealth, abundance, and positive opportunities into your life. Our Healing Pyrite collection is sourced from certified mines and each piece undergoes a rigorous quality check. The crystal's shiny golden surface reflects negativity and creates a shield of protection. Wear it during business meetings, job interviews, or keep it on your work desk for maximum benefit.",
+    highlights: ["💰 Attracts Wealth","🌟 Luck Stone","🔮 Certified Crystal","⚡ High Vibration","🏠 Vastu Friendly"],
+    images: ["images.jpeg","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: ""
+  },
+  "4": {
+    desc: "Amethyst is revered as the stone of spiritual wisdom and inner peace. Our Amethyst Bracelet features premium quality stones with deep violet hues, known for their calming and meditative properties. It helps relieve anxiety, insomnia, and emotional turbulence while enhancing intuition and psychic awareness. Each stone is individually checked for color consistency and is free from artificial treatment. An ideal gift for yoga practitioners and spiritual seekers.",
+    highlights: ["🧘 Inner Peace","😴 Better Sleep","💜 Premium Quality","🔮 Intuition Boost","🎁 Gift Worthy"],
+    images: ["images.jpeg","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: ""
+  },
+  "5": {
+    desc: "The 3 Mukhi Rudraksha is ruled by Agni (the Fire God) and is said to cleanse all sins of past lives. It boosts self-confidence and removes the feeling of inferiority and guilt. Students and professionals benefit greatly from wearing this bead as it sharpens focus and accelerates learning. Our beads are sourced from Nepal and come with an authenticity certificate. Each bead is strung on a red thread and energized with Rudra Abhishek mantra.",
+    highlights: ["🔥 Agni Ruled","📚 Boosts Focus","🌿 Nepal Origin","📜 Certified","🕉️ Mantra Energized"],
+    images: ["3mukhi.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹999"
+  },
+  "6": {
+    desc: "The 5 Mukhi Rudraksha represents the five forms of Lord Shiva and is the most common yet powerful bead for everyday wear. It regulates blood pressure, improves concentration, and brings mental clarity. This bead is safe for everyone — men, women, and children alike. Our 5 Mukhi beads are individually sorted by size and quality, strung on an adjustable red thread, and energized with Pancha-akshara mantra before dispatch.",
+    highlights: ["🕉️ Lord Shiva","💊 Health Benefits","👨‍👩‍👧 Safe for All","📿 Adjustable Thread","⚡ Energy Boost"],
+    images: ["5mukhi.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹999"
+  },
+  "7": {
+    desc: "The 7 Mukhi Rudraksha is associated with Goddess Mahalakshmi and is renowned for attracting wealth, prosperity, and good fortune. It removes financial obstacles and opens new avenues of income. Business owners and entrepreneurs particularly benefit from wearing this bead. This bead is also known to heal chronic body pains, respiratory problems, and improve the overall immune system. Comes in a beautiful velvet pouch with certificate of authenticity.",
+    highlights: ["💰 Wealth Attractor","🏢 For Business","🌺 Mahalakshmi","💪 Health & Immunity","🎁 Velvet Pouch"],
+    images: ["7mukhi.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹1099"
+  },
+  "8": {
+    desc: "The 5 Mukhi Rudraksha Bracelet combines the power of multiple 5 Mukhi beads in a single wearable piece. This bracelet is ideal for those who want continuous spiritual protection and mental clarity throughout the day. The elastic cord is strong and comfortable for daily use. Each bead on the bracelet is authentic Nepal Rudraksha, and the bracelet is energized as a unit with Shiva mantras for maximum effectiveness.",
+    highlights: ["📿 Multiple Beads","💪 Daily Wear","🔴 Elastic Cord","🕉️ Shiva Mantras","🌿 Nepal Beads"],
+    images: ["5mukhibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹1399"
+  },
+  "9": {
+    desc: "The 7 Mukhi Rudraksha Bracelet is a powerful combination bracelet that channels the energy of Goddess Mahalakshmi directly through your wrist. Wearing this bracelet is said to remove financial blockages and attract unexpected income. The beads are carefully selected for uniform size and polished to enhance their natural luster. Great for business professionals who deal with money, banking, or trade.",
+    highlights: ["🌺 Lakshmi Energy","💰 Financial Luck","💼 For Professionals","✨ Polished Beads","📿 Uniform Size"],
+    images: ["5mukhibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹1399"
+  },
+  "10": {
+    desc: "The 3 Mukhi Rudraksha Bracelet helps wearers overcome guilt, depression, and low self-esteem. The fire energy of the 3 Mukhi beads gives courage, drive, and motivation to achieve goals. This bracelet is especially recommended for people going through difficult life transitions or emotional healing. Made with genuine Nepal Rudraksha beads on a durable elastic thread.",
+    highlights: ["🔥 Courage & Drive","💪 Emotional Healing","🌿 Nepal Origin","🎯 Goal Achievement","💫 Self Confidence"],
+    images: ["5mukhibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹1399"
+  },
+  "11": {
+    desc: "The 108+1 Divya Karungali Mala is handcrafted from 100% pure Karungali (Black Ebony) wood. The 108 beads represent the 108 names of the divine, while the extra bead (the 'Sumeru') marks the completion of each round of Japa. This mala is ideally suited for chanting Shiva, Hanuman, or Kali mantras. The hard Ebony wood vibrates at a high protective frequency, shielding the practitioner from negative energies during deep meditation.",
+    highlights: ["📿 108+1 Beads","🛡️ Protection","🧘 Japa Meditation","🌳 Pure Ebony","🕉️ Mantra Blessed"],
+    images: ["Karungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ ORIGINAL", oldPrice: "₹1499"
+  },
+  "12": {
+    desc: "The Karungali Bracelet is a compact, wearable version of the traditional mala, designed for modern lifestyles. It provides constant grounding energy and wards off evil eye throughout the day. The smooth polished beads are comfortable on the skin and the elastic fit ensures it stays snug on any wrist size. A perfect everyday spiritual accessory for men and women.",
+    highlights: ["🛡️ Evil Eye Shield","✋ Daily Wear","🌳 Pure Ebony","👌 Universal Fit","💪 Grounding Energy"],
+    images: ["Karungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ ORIGINAL", oldPrice: "₹999"
+  },
+  "13": {
+    desc: "The Silver Plated Karungali Mala combines the protective power of Karungali wood with the purifying energy of silver. Silver amplifies the healing vibrations of the beads and adds a touch of elegance. The 108+1 bead mala is ideal for Japa meditation and can also be worn as a necklace during daily prayers. The silver plating is done using a chemical-free process that ensures durability and long-lasting shine.",
+    highlights: ["🥈 Silver Plated","📿 108+1 Beads","🌳 Karungali Wood","✨ Elegant Look","🧪 Chemical Free"],
+    images: ["Silverkarungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹1599"
+  },
+  "14": {
+    desc: "The Silver Plated Karungali Bracelet is a premium spiritual accessory that blends tradition with elegance. The silver caps and beads arrangement creates a beautiful piece that can be worn as both a spiritual tool and fashion accessory. The protective energy of Karungali is enhanced by the reflective properties of silver. Perfect as a gift for someone special or for personal daily wear.",
+    highlights: ["🥈 Silver Plated","💫 Dual Purpose","🛡️ Protection","🎁 Perfect Gift","✨ Premium Look"],
+    images: ["Silverkarungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹899"
+  },
+  "15": {
+    desc: "Pyrite is known as 'Fool's Gold' — but its spiritual properties are no joke. The 108+1 Divya Pyrite Mala is an exceptional tool for manifesting wealth and abundance. Each golden bead radiates solar energy that stimulates willpower, confidence, and action. Using this mala for chanting Lakshmi or Kubera mantras amplifies your prosperity intentions. A rare and coveted item among spiritual practitioners.",
+    highlights: ["💰 Prosperity Mala","☀️ Solar Energy","🌟 Manifestation","📿 108+1 Beads","🔮 Rare Crystal"],
+    images: ["Karungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹1499"
+  },
+  "16": {
+    desc: "The Pyrite Bracelet is a wearable prosperity charm that keeps the energy of abundance close to your pulse. The warm golden shimmer of Pyrite beads makes it a striking accessory while continuously working to attract financial opportunities. It is said to shield the aura from negative financial energy and money-draining thoughts. Wear it on your dominant hand for maximum effect.",
+    highlights: ["💰 Wealth Bracelet","⚡ Aura Shield","✨ Golden Shimmer","💪 Willpower","🎯 Opportunity Magnet"],
+    images: ["Karungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹999"
+  },
+  "17": {
+    desc: "The Silver Plated Pyrite Mala enhances the already powerful prosperity energy of Pyrite with the amplifying quality of silver. This exquisite mala combines aesthetic beauty with serious spiritual function. It can be used for wealth-related Japa practices or worn as a high-vibrational necklace. Each bead is polished to a mirror finish and the silver plating adds a luxurious gleam.",
+    highlights: ["🥈 Silver + Pyrite","💰 Wealth Amplifier","📿 108+1 Beads","✨ Mirror Finish","🌟 High Vibration"],
+    images: ["Silverkarungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹1599"
+  },
+  "18": {
+    desc: "The Silver Plated Pyrite Bracelet combines two powerful energy conductors — Pyrite for prosperity and Silver for purification — into one beautiful wrist piece. It is believed to create a constant field of abundance around the wearer. Lightweight and durable, it is suitable for all-day wear. An excellent gift for entrepreneurs, students, and anyone manifesting financial goals.",
+    highlights: ["💰 Abundance Field","🥈 Silver Plated","💡 Lightweight","🎁 Great Gift","🏆 For Achievers"],
+    images: ["Silverkarungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹899"
+  },
+  "19": {
+    desc: "The 108+1 Divya Sandalwood Mala is crafted from authentic white sandalwood beads that carry a natural, soothing fragrance. Sandalwood is sacred in Hindu tradition and is used extensively in puja, meditation, and religious ceremonies. Chanting with this mala creates a deeply calming atmosphere and helps focus the mind during prayer. The fragrance of sandalwood is also known to reduce anxiety and invoke feelings of peace and devotion.",
+    highlights: ["🌸 Natural Fragrance","🧘 Deep Calming","📿 108+1 Beads","🙏 Puja Grade","💆 Stress Relief"],
+    images: ["Karungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ AUTHENTIC", oldPrice: "₹1499"
+  },
+  "20": {
+    desc: "The Sandalwood Bracelet brings the sacred essence of white sandalwood to your wrist. The mild, sweet fragrance of sandalwood beads creates a constant calming and devotional atmosphere. In Vedic tradition, sandalwood is offered to deities and wearing it is considered equivalent to being in a state of constant prayer. The smooth texture of the beads makes it gentle and comfortable for daily wear.",
+    highlights: ["🌸 Sweet Fragrance","💆 Calming","🙏 Sacred Wood","✋ Comfortable Wear","🕉️ Devotional"],
+    images: ["Karungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ AUTHENTIC", oldPrice: "₹999"
+  },
+  "21": {
+    desc: "The Silver Plated Sandalwood Mala is a divine combination of sacred sandalwood and purifying silver energy. The silver caps between beads give this mala a royal appearance while enhancing its spiritual potency. The fragrance of sandalwood beads remains for months even after silver plating. Used by priests and devoted practitioners for daily Japa practice, especially for chanting Vishnu Sahasranama or Gayatri Mantra.",
+    highlights: ["🥈 Silver Plated","🌸 Fragrant Beads","📿 108+1 Beads","👑 Royal Look","🙏 Daily Japa"],
+    images: ["Silverkarungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹1599"
+  },
+  "22": {
+    desc: "The Silver Plated Sandalwood Bracelet merges the calming energy of sandalwood with the reflective purity of silver in a beautiful wrist accessory. It works as a natural stress reliever throughout the day, emitting gentle sandalwood fragrance from your wrist. The silver plating prevents sweat from affecting the beads and increases their longevity. A thoughtful and meaningful gift for anyone on a spiritual path.",
+    highlights: ["🌸 Lasting Fragrance","🥈 Silver Plated","💆 Stress Relief","💪 Long Lasting","🎁 Meaningful Gift"],
+    images: ["Silverkarungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹899"
+  },
+  "23": {
+    desc: "The 108+1 Divya Tiger Eye Mala is made from genuine Tiger Eye gemstone beads with their characteristic golden-brown chatoyancy. Tiger Eye is a powerful stone of courage, focus, and personal power. Using this mala for chanting Sun (Surya) or Mars (Mangal) mantras amplifies determination and dissolves self-doubt. The stone's shifting silky luster is believed to represent the all-seeing eye that brings clarity and sharp perception.",
+    highlights: ["🐯 Tiger Eye Stone","💪 Courage & Power","🎯 Sharp Focus","☀️ Sun Energy","📿 108+1 Beads"],
+    images: ["Karungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹1499"
+  },
+  "24": {
+    desc: "The Tiger Eye Bracelet is a bold, powerful accessory that builds confidence and mental clarity. Wearing Tiger Eye on the wrist keeps you grounded during challenging situations and sharpens decision-making ability. It is particularly beneficial for leaders, athletes, and anyone facing competition or conflict. The golden chatoyant bands in each bead make this bracelet visually stunning as well as energetically potent.",
+    highlights: ["💪 Confidence Booster","🎯 Decision Maker","🏆 For Leaders","✨ Chatoyant Glow","⚡ Grounding Energy"],
+    images: ["Karungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹999"
+  },
+  "25": {
+    desc: "The Silver Plated Tiger Eye Mala elevates the raw power of Tiger Eye into a refined, devotional instrument. The alternating silver caps highlight the natural chatoyancy of each Tiger Eye bead, creating a visually spectacular mala. Silver's calming energy balances Tiger Eye's strong fire energy, creating harmony between courage and composure. Ideal for those who want both spiritual protection and aesthetic elegance.",
+    highlights: ["🥈 Silver + Tiger Eye","⚖️ Energy Balance","📿 108+1 Beads","✨ Spectacular Look","🛡️ Protection"],
+    images: ["Silverkarungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹1599"
+  },
+  "26": {
+    desc: "The Silver Plated Tiger Eye Bracelet combines the fearless energy of Tiger Eye with the purifying power of silver. It creates an aura of authority and confidence around the wearer, making it perfect for interviews, negotiations, or public speaking. The smooth Tiger Eye beads with silver accents create a premium finish that pairs beautifully with both traditional and modern outfits.",
+    highlights: ["🐯 Authority Aura","💼 For Interviews","🥈 Silver Accents","👔 Versatile Style","💪 Confidence"],
+    images: ["Silverkarungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹899"
+  },
+  "27": {
+    desc: "The 108+1 Divya Sphatik Mala is crafted from natural clear quartz (Sphatik) beads — one of the most sacred and powerful healing crystals in Vedic tradition. Sphatik is considered the purest form of crystallized water and is associated with Goddess Saraswati. Chanting with this mala amplifies intentions and purifies the mind. It is used in temples for abhishekam and by serious practitioners for achieving higher states of meditation.",
+    highlights: ["💎 Clear Quartz","🎓 Saraswati Stone","📿 108+1 Beads","🙏 Temple Grade","🧘 Higher Meditation"],
+    images: ["Karungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹1499"
+  },
+  "28": {
+    desc: "The Sphatik Bracelet is made from natural clear quartz beads that are known for their ability to amplify energy and intentions. Wearing Sphatik is said to keep the mind clear, cool, and focused throughout the day. It is especially beneficial for students, writers, and artists who need mental clarity and creative inspiration. The transparent beads with their natural inclusions make each bracelet truly unique.",
+    highlights: ["💎 Clear Quartz","🧠 Mental Clarity","🎨 Creative Boost","📚 For Students","❄️ Cooling Energy"],
+    images: ["Karungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹999"
+  },
+  "29": {
+    desc: "The Silver Plated Sphatik Mala is considered one of the most auspicious mala combinations in Vedic tradition. The pure clarity of Sphatik combined with the lunar energy of silver creates a powerful tool for Devi (Goddess) worship. This mala is especially recommended for chanting Lalita Sahasranama and Durga Saptashati. The silver plating preserves the crystal's transparency and adds a beautiful sparkle.",
+    highlights: ["💎 Sphatik + Silver","🌙 Lunar Energy","📿 Devi Worship","✨ Sacred Sparkle","🙏 Auspicious Combo"],
+    images: ["Silverkarungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹1599"
+  },
+  "30": {
+    desc: "The Silver Plated Sphatik Bracelet is a divine wrist accessory that carries the pure, amplifying energy of clear quartz enhanced by silver. Wearing this bracelet keeps your energy field clear and bright, deflecting negativity and attracting positive vibrations. It is a beautiful and meaningful gift for someone going through a new beginning — a new job, marriage, or spiritual journey.",
+    highlights: ["💎 Clear Quartz","🌟 Amplifies Energy","🛡️ Deflects Negativity","🎁 For New Beginnings","🥈 Silver Plated"],
+    images: ["Silverkarungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹899"
+  },
+  "31": {
+    desc: "The 108+1 Divya Amethyst Mala is strung with premium deep-violet Amethyst beads known for their calming and spiritually elevating properties. Amethyst is the stone of divine connection and is associated with the crown chakra. Chanting with this mala during evening or nighttime meditation is particularly effective for receiving spiritual guidance and enhancing dream clarity. Each bead is individually polished to bring out the natural violet depth.",
+    highlights: ["💜 Crown Chakra","🌙 Night Meditation","🔮 Dream Clarity","📿 108+1 Beads","🧘 Spiritual Elevation"],
+    images: ["Karungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹1499"
+  },
+  "32": {
+    desc: "The Amethyst Bracelet features naturally polished Amethyst beads in rich purple hues that calm the nervous system and promote emotional balance. It is a popular choice for those dealing with anxiety, insomnia, or overthinking. The beads work continuously to absorb and transmute negative energy from the wearer's aura. An ideal companion for anyone on a journey of emotional healing and self-discovery.",
+    highlights: ["💜 Anxiety Relief","😴 Sleep Better","🔮 Aura Cleanser","💆 Emotional Balance","🌿 Natural Beads"],
+    images: ["Karungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹999"
+  },
+  "33": {
+    desc: "The Silver Plated Amethyst Mala is a premium meditation tool that channels the spiritual depth of Amethyst through the amplifying medium of silver. Silver's lunar energy harmonizes perfectly with Amethyst's crown chakra vibration, making this an exceptional mala for Devi worship and nighttime meditation practices. The silver accents create a striking contrast against the deep purple of Amethyst beads.",
+    highlights: ["🌙 Lunar + Crown","💜 Deep Violet","🥈 Silver Plated","📿 108+1 Beads","✨ Striking Contrast"],
+    images: ["Silverkarungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹1599"
+  },
+  "34": {
+    desc: "The Silver Plated Amethyst Bracelet combines the anxiety-relieving properties of Amethyst with the protective energy of silver in an elegant wrist piece. It is perfect for wearing during hectic days to maintain inner peace and emotional stability. The polished Amethyst beads with silver spacers create a refined, beautiful bracelet that works equally well as spiritual jewelry and as a fashion accessory.",
+    highlights: ["💜 Inner Peace","🥈 Silver Spacers","💆 For Hectic Days","✨ Refined Beauty","🛡️ Emotional Shield"],
+    images: ["Silverkarungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹899"
+  },
+  "35": {
+    desc: "The 108+1 Divya Rose Quartz Mala is crafted from gentle pink Rose Quartz beads — the universal stone of love and compassion. Chanting loving-kindness mantras with this mala opens the heart chakra and dissolves emotional walls and past heartbreaks. Rose Quartz radiates a soft, nurturing energy that attracts loving relationships and deepens self-love. Each bead is ethically sourced and individually polished to a smooth, comforting finish.",
+    highlights: ["🌸 Heart Chakra","💕 Attracts Love","🌹 Rose Quartz","📿 108+1 Beads","💖 Self Love"],
+    images: ["Karungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹1499"
+  },
+  "36": {
+    desc: "The Rose Quartz Bracelet is a gentle, loving companion for daily wear. It emits a constant vibration of unconditional love and emotional healing from your wrist. Ideal for those going through relationship challenges, grief, or emotional recovery. The soft pink beads are calming to look at and soothing to touch. Rose Quartz is also said to promote healthy skin and a youthful glow when worn consistently.",
+    highlights: ["💕 Love Vibration","💔 Heartbreak Healing","🌸 Skin Glow","💆 Emotional Recovery","✨ Gentle Energy"],
+    images: ["Karungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ CERTIFIED", oldPrice: "₹999"
+  },
+  "37": {
+    desc: "The Silver Plated Rose Quartz Mala is an exquisite spiritual instrument that combines heart-opening Rose Quartz with the amplifying and purifying energy of silver. Silver represents the moon, which governs emotions — making this combination especially powerful for emotional healing and relationship blessings. The pink beads contrasted with silver create a visually stunning mala worthy of daily devotion.",
+    highlights: ["🌙 Moon + Heart","🌸 Emotion Healing","💕 Relationship Bless","🥈 Silver Plated","💎 Stunning Look"],
+    images: ["Silverkarungalimala.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹1599"
+  },
+  "38": {
+    desc: "The Silver Plated Rose Quartz Bracelet is a beautiful blend of love energy and silver purity. It is the perfect gift for someone you love — a partner, parent, or close friend. The gentle pink of Rose Quartz paired with silver accents creates a feminine, elegant look. Spiritually, it creates a constant field of love and protection around the wearer, making every day feel a little more harmonious and heart-centered.",
+    highlights: ["💕 For Loved Ones","🎁 Perfect Gift","🌸 Feminine Energy","🥈 Silver Accents","💖 Harmony Aura"],
+    images: ["Silverkarungalibracelet.png","Demo.jpg","Demo.jpg"],
+    badge: "✓ PREMIUM", oldPrice: "₹899"
+  }
+};
+
+// ══════════════════════════
+// PRODUCT DETAIL MODAL LOGIC
+// ══════════════════════════
+let pdCurrent = null;
+let pdSlideIndex = 0;
+
+function openPD(card) {
+    const id = card.dataset.id;
+    const data = PRODUCT_DATA[id];
+    if (!data) return;
+
+    // Ripple effect on the tapped card
+    const ripple = document.createElement('div');
+    ripple.className = 'card-ripple';
+    const rect = card.getBoundingClientRect();
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.cssText = `width:${size}px;height:${size}px;left:${rect.width/2 - size/2}px;top:${rect.height/2 - size/2}px`;
+    card.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 600);
+
+    pdCurrent = {
+        id, data,
+        name: card.dataset.name,
+        price: parseInt(card.dataset.price),
+        oldPriceEl: card.querySelector('.old-price')?.textContent || data.oldPrice || ""
+    };
+    pdSlideIndex = 0;
+
+    // Badge
+    document.getElementById('pd-badge').textContent = data.badge;
+
+    // Name
+    document.getElementById('pd-name').textContent = pdCurrent.name;
+
+    // Price
+    document.getElementById('pd-price').textContent = '₹' + pdCurrent.price.toLocaleString();
+    const oldEl = document.getElementById('pd-old');
+    const saveEl = document.getElementById('pd-save');
+    if (pdCurrent.oldPriceEl) {
+        oldEl.textContent = pdCurrent.oldPriceEl;
+        oldEl.style.display = '';
+        const oldNum = parseInt(pdCurrent.oldPriceEl.replace(/[^0-9]/g,''));
+        const save = oldNum - pdCurrent.price;
+        saveEl.textContent = '💰 Save ₹' + save;
+        saveEl.style.display = '';
+    } else {
+        oldEl.style.display = 'none';
+        saveEl.style.display = 'none';
+    }
+
+    // Description
+    document.getElementById('pd-desc').textContent = data.desc;
+
+    // Highlights
+    const hlContainer = document.getElementById('pd-highlights');
+    hlContainer.innerHTML = data.highlights.map((h,i) =>
+        `<span class="pd-hl" style="animation:fadeInUp 0.4s ease ${0.25 + i*0.07}s both">${h}</span>`
+    ).join('');
+    // Stagger body content
+    document.getElementById('pd-name').style.cssText    = 'animation:fadeInUp 0.4s ease 0.18s both';
+    document.getElementById('pd-price-row').style.cssText = 'animation:fadeInUp 0.4s ease 0.23s both';
+    document.getElementById('pd-desc').style.cssText    = 'animation:fadeInUp 0.4s ease 0.28s both';
+
+    // Images
+    const slidesEl = document.getElementById('pd-slides');
+    slidesEl.innerHTML = data.images.map(src => `
+        <div class="pd-slide"><img src="${src}" alt="${pdCurrent.name}" onerror="this.src='Demo.jpg'"></div>
+    `).join('');
+
+    // Dots
+    const dotsEl = document.getElementById('pd-dots');
+    dotsEl.innerHTML = data.images.map((_, i) =>
+        `<span class="pd-dot${i===0?' active':''}" onclick="pdGoTo(${i})"></span>`
+    ).join('');
+
+    // Reset qty
+    document.getElementById('pd-qty-val').textContent = '1';
+
+    // Show — reset any leftover closing state first
+    const overlay = document.getElementById('pd-overlay');
+    const sheet   = document.getElementById('pd-sheet');
+    sheet.classList.remove('closing');
+    overlay.classList.remove('closing');
+    overlay.style.display = 'block';
+    // Small rAF so display:block is painted before animation starts
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            overlay.classList.add('active');
+            sheet.classList.add('active');
+        });
+    });
+    document.body.classList.add('pd-open');
+}
+
+function closePD() {
+    const sheet   = document.getElementById('pd-sheet');
+    const overlay = document.getElementById('pd-overlay');
+    // Trigger closing animations
+    sheet.classList.remove('active');
+    sheet.classList.add('closing');
+    overlay.classList.remove('active');
+    overlay.classList.add('closing');
+    document.body.classList.remove('pd-open');
+    // Clean up after animation finishes
+    setTimeout(() => {
+        sheet.classList.remove('closing');
+        overlay.classList.remove('closing');
+        overlay.style.display = 'none';
+        pdCurrent = null;
+    }, 400);
+}
+
+function pdGoTo(i) {
+    pdSlideIndex = i;
+    document.getElementById('pd-slides').style.transform = `translateX(-${i * 100}%)`;
+    document.querySelectorAll('.pd-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+}
+
+function pdSlide(dir) {
+    if (!pdCurrent) return;
+    const total = pdCurrent.data.images.length;
+    pdGoTo((pdSlideIndex + dir + total) % total);
+}
+
+// ── SWIPE: horizontal on carousel, vertical-down on sheet to close ──
+(function() {
+    let startX = 0, startY = 0;
+
+    // Horizontal swipe — image carousel
+    document.addEventListener('DOMContentLoaded', function() {
+        const carousel = document.getElementById('pd-slides');
+        if (carousel) {
+            carousel.addEventListener('touchstart', function(e) {
+                startX = e.touches[0].clientX;
+                startY = e.touches[0].clientY;
+            }, { passive: true });
+            carousel.addEventListener('touchend', function(e) {
+                const dx = startX - e.changedTouches[0].clientX;
+                const dy = Math.abs(startY - e.changedTouches[0].clientY);
+                if (Math.abs(dx) > 40 && Math.abs(dx) > dy) {
+                    pdSlide(dx > 0 ? 1 : -1);
+                }
+            }, { passive: true });
+        }
+
+        // Vertical down swipe — sheet follows finger, closes if dragged >90px
+        const sheet = document.getElementById('pd-sheet');
+        if (sheet) {
+            let sheetStartY = 0, sheetStartX = 0, draggingSheet = false;
+
+            sheet.addEventListener('touchstart', function(e) {
+                if (sheet.scrollTop > 0) return; // only drag when at top
+                sheetStartY  = e.touches[0].clientY;
+                sheetStartX  = e.touches[0].clientX;
+                draggingSheet = false;
+                sheet.style.transition = 'none';
+            }, { passive: true });
+
+            sheet.addEventListener('touchmove', function(e) {
+                if (sheet.scrollTop > 0) return;
+                const dy = e.touches[0].clientY - sheetStartY;
+                const dx = Math.abs(e.touches[0].clientX - sheetStartX);
+                if (dy > 10 && dx < 50) {
+                    draggingSheet = true;
+                    // Follow finger with resistance
+                    const drag = Math.max(0, dy * 0.7);
+                    sheet.style.transform = `translateY(${drag}px)`;
+                    // Fade overlay proportionally
+                    const progress = Math.min(drag / 200, 1);
+                    document.getElementById('pd-overlay').style.opacity = 1 - progress * 0.8;
+                }
+            }, { passive: true });
+
+            sheet.addEventListener('touchend', function(e) {
+                sheet.style.transition = '';
+                sheet.style.transform  = '';
+                document.getElementById('pd-overlay').style.opacity = '';
+                const dy = e.changedTouches[0].clientY - sheetStartY;
+                const dx = Math.abs(e.changedTouches[0].clientX - sheetStartX);
+                if (draggingSheet && dy > 90 && dx < 60) {
+                    closePD();
+                }
+                draggingSheet = false;
+            }, { passive: true });
+        }
+    });
+})();
+
+function pdQty(dir) {
+    const el = document.getElementById('pd-qty-val');
+    let v = parseInt(el.textContent) + dir;
+    el.textContent = v < 1 ? 1 : v;
+}
+
+function pdAddCart() {
+    if (!pdCurrent) return;
+    const qty = parseInt(document.getElementById('pd-qty-val').textContent);
+    const existing = cart.find(i => i.id === pdCurrent.id);
+    if (existing) existing.qty += qty;
+    else cart.push({ id: pdCurrent.id, name: pdCurrent.name, price: pdCurrent.price, qty, img: null, emoji: null });
+    updateCartUI();
+    showToastMsg(`✅ ${pdCurrent.name} added!`);
+    closePD();
+}
+
+function pdBuyNow() {
+    if (!pdCurrent) return;
+    const qty = parseInt(document.getElementById('pd-qty-val').textContent);
+    const existing = cart.find(i => i.id === pdCurrent.id);
+    if (existing) existing.qty += qty;
+    else cart.push({ id: pdCurrent.id, name: pdCurrent.name, price: pdCurrent.price, qty, img: null, emoji: null });
+    updateCartUI();
+    closePD();
+    showCheckout();
+}
+
+function openCart() {
+    document.getElementById('cart-drawer').classList.add('active');
+    document.getElementById('cart-overlay').classList.add('active');
+    document.body.classList.add('cart-open');
+}
+function closeCart() {
+    document.getElementById('cart-drawer').classList.remove('active');
+    document.getElementById('cart-overlay').classList.remove('active');
+    document.body.classList.remove('cart-open');
+}
+function toggleCart() {
+    const isOpen = document.getElementById('cart-drawer').classList.contains('active');
+    isOpen ? closeCart() : openCart();
+}
+function showCheckout() {
+    if(cart.length === 0){ showToastMsg('Your cart is empty!'); return; }
+    openCart();
+    document.getElementById('cart-view-container').style.display = 'none';
+    document.getElementById('checkout-view-container').style.display = 'flex';
+    recalcCheckout();
+}
+function showCart() {
+    document.getElementById('checkout-view-container').style.display = 'none';
+    document.getElementById('success-view-container').style.display = 'none';
+    document.getElementById('cart-view-container').style.display = 'flex';
+}
+
+function changeQty(btn, change) {
+    const valEl = btn.parentElement.querySelector('.qty-val');
+    let v = parseInt(valEl.innerText) + change;
+    valEl.innerText = v < 1 ? 1 : v;
+}
+function addToCart(btn) {
+    const card = btn.closest('.card');
+    const id = card.dataset.id, name = card.dataset.name, price = parseInt(card.dataset.price);
+    const qty = parseInt(card.querySelector('.qty-val').innerText);
+    const img = card.querySelector('.product-img')?.src || '';
+    const existing = cart.find(i => i.id === id);
+    if(existing) existing.qty += qty; else cart.push({id,name,price,qty,img,emoji:null});
+    card.querySelector('.qty-val').innerText = 1;
+    updateCartUI(); showToastMsg(`✅ ${name} added!`);
+}
+function addComboToCart(id, name, price, emoji) {
+    const existing = cart.find(i => i.id === id);
+    if(existing) existing.qty += 1; else cart.push({id,name,price,qty:1,img:null,emoji});
+    updateCartUI(); showToastMsg(`🎉 ${name} added!`);
+    openCart();
+}
+function removeFromCart(id) { cart = cart.filter(i => i.id !== id); updateCartUI(); }
+function clearCart() { cart = []; updateCartUI(); }
+
+function updateCartUI() {
+    const list = document.getElementById('cart-items-list');
+    const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const count = cart.reduce((s,i) => s + i.qty, 0);
+    document.getElementById('cart-count').innerText = count;
+    document.getElementById('cart-total').innerText = '₹' + total.toLocaleString();
+    if(!cart.length) { list.innerHTML = '<p style="text-align:center;color:#888;margin-top:20px">Cart is empty</p>'; }
+    else {
+        list.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <div class="cart-item-img">${item.emoji ? item.emoji : `<img src="${item.img}" style="width:100%;height:100%;object-fit:cover;border-radius:4px">`}</div>
+            <div class="cart-item-info">
+                <span class="cart-item-name">${item.name}</span>
+                <span class="cart-item-sub">${item.qty} × ₹${item.price.toLocaleString()}</span>
+            </div>
+            <div style="text-align:right;margin-right:4px"><span style="font-weight:700;color:#222">₹${(item.price*item.qty).toLocaleString()}</span></div>
+            <button class="remove-item-btn" onclick="removeFromCart('${item.id}')">−</button>
+        </div>`).join('');
+    }
+    // Free gift bar
+    const bar = document.getElementById('free-gift-bar');
+    if(!bar.classList.contains('hidden')) {
+        const pct = Math.min((total / FREE_GIFT_THRESHOLD) * 100, 100);
+        document.getElementById('gift-fill').style.width = pct + '%';
+        if(total >= FREE_GIFT_THRESHOLD) document.getElementById('gift-text').textContent = '🎁 FREE Rudraksha Bracelet unlocked! Added to your order.';
+        else document.getElementById('gift-text').textContent = `🎁 Add ₹${(FREE_GIFT_THRESHOLD - total).toLocaleString()} more for a FREE Rudraksha Bracelet!`;
+    }
+    recalcCheckout();
+}
+
+// ── COUPON CODES ──
+const COUPONS = {
+    'FIRST50':  { type: 'flat',    value: 50,  label: 'First Order ₹50 off' },
+    'ASTRO20':  { type: 'percent', value: 20,  label: '20% off' },
+    'DIVINE10': { type: 'percent', value: 10,  label: '10% off' },
+    'REFER100': { type: 'flat',    value: 100, label: 'Referral ₹100 off' },
+};
+let appliedCoupon = null;
+
+function prefillCoupon(code) {
+    document.getElementById('couponInput').value = code;
+    document.getElementById('couponInput').classList.remove('valid','invalid');
+    document.getElementById('coupon-msg').textContent = '';
+    document.getElementById('coupon-msg').className = 'coupon-msg';
+}
+
+function applyCoupon() {
+    const input = document.getElementById('couponInput');
+    const msg   = document.getElementById('coupon-msg');
+    const btn   = document.querySelector('.coupon-apply-btn');
+    const code  = input.value.trim().toUpperCase();
+
+    // If already applied — remove
+    if(appliedCoupon) {
+        appliedCoupon = null;
+        input.value = '';
+        input.classList.remove('valid','invalid');
+        msg.textContent = '';
+        msg.className = 'coupon-msg';
+        btn.textContent = 'Apply';
+        btn.classList.remove('remove');
+        recalcCheckout();
+        return;
+    }
+
+    if(!code) { msg.textContent = 'Please enter a coupon code'; msg.className = 'coupon-msg error'; return; }
+    if(!COUPONS[code]) {
+        input.classList.add('invalid'); input.classList.remove('valid');
+        msg.textContent = '✗ Invalid coupon code. Try FIRST50, ASTRO20 or DIVINE10';
+        msg.className = 'coupon-msg error';
+        return;
+    }
+    // Valid!
+    appliedCoupon = { code, ...COUPONS[code] };
+    input.classList.add('valid'); input.classList.remove('invalid');
+    msg.textContent = `✓ ${COUPONS[code].label} applied!`;
+    msg.className = 'coupon-msg success';
+    btn.textContent = 'Remove';
+    btn.classList.add('remove');
+    recalcCheckout();
+}
+
+function recalcCheckout() {
+    const pay      = document.getElementById('payMethod')?.value || 'COD';
+    const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const shipping = subtotal >= 500 ? 0 : 70; // Free shipping above ₹500
+
+    // UPI discount
+    const upiDisc = pay === 'UPI' ? Math.round(subtotal * 0.05) : 0;
+
+    // Coupon discount (applied on subtotal after UPI disc)
+    let couponDisc = 0;
+    if(appliedCoupon) {
+        const base = subtotal - upiDisc;
+        couponDisc = appliedCoupon.type === 'flat'
+            ? Math.min(appliedCoupon.value, base)
+            : Math.round(base * appliedCoupon.value / 100);
+    }
+
+    const grand      = subtotal - upiDisc - couponDisc + shipping;
+    const totalSaved = upiDisc + couponDisc + (subtotal >= 499 ? 0 : 0);
+
+    // Update DOM
+    document.getElementById('sum-subtotal').textContent  = '₹' + subtotal.toLocaleString();
+    document.getElementById('sum-grand').textContent     = '₹' + grand.toLocaleString();
+
+    // UPI row
+    const upiRow = document.getElementById('row-upi-disc');
+    upiRow.style.display = upiDisc > 0 ? 'flex' : 'none';
+    document.getElementById('sum-upi-disc').textContent  = '−₹' + upiDisc.toLocaleString();
+
+    // Coupon row
+    const couponRow = document.getElementById('row-coupon-disc');
+    couponRow.style.display = couponDisc > 0 ? 'flex' : 'none';
+    document.getElementById('sum-coupon-disc').textContent = '−₹' + couponDisc.toLocaleString();
+    if(appliedCoupon) document.getElementById('applied-coupon-label').textContent = appliedCoupon.code;
+
+    // Shipping
+    if (shipping === 0) {
+        document.getElementById('sum-shipping').innerHTML = '<span style="color:#2e7d32;font-weight:800">FREE 🎁</span>';
+    } else {
+        const needed = 500 - subtotal;
+        document.getElementById('sum-shipping').innerHTML =
+            '₹70 <span style="font-size:0.65rem;color:#e65100;font-weight:700">— Add ₹' + needed + ' more for FREE</span>';
+    }
+
+    // Savings badge
+    const savingsEl = document.getElementById('sum-savings');
+    if(totalSaved > 0 || shipping === 0 && subtotal > 0) {
+        const display = totalSaved + (subtotal >= 500 ? 70 : 0); // show shipping saved too
+        document.getElementById('savings-amount').textContent = '₹' + (totalSaved + (subtotal >= 500 ? 70 : 0)).toLocaleString();
+        savingsEl.style.display = 'block';
+    } else { savingsEl.style.display = 'none'; }
+
+    // Keep legacy id updated for any other refs
+    const legacyEl = document.getElementById('checkout-total');
+    if(legacyEl) legacyEl.textContent = '₹' + grand.toLocaleString();
+}
+
+function selectPayment(method) {
+    document.getElementById('payMethod').value = method;
+    // Toggle card active states
+    document.getElementById('pay-cod').classList.toggle('active', method === 'COD');
+    document.getElementById('pay-upi').classList.toggle('active', method === 'UPI');
+    document.getElementById('chk-cod').style.display = method === 'COD' ? '' : 'none';
+    document.getElementById('chk-upi').style.display = method === 'UPI' ? '' : 'none';
+    // Show/hide UPI logos, UPI ID field, discount note
+    const isUpi = method === 'UPI';
+    document.getElementById('upi-logos').style.display        = isUpi ? 'flex' : 'none';
+    document.getElementById('upi-field').style.display        = isUpi ? 'flex' : 'none';
+    document.getElementById('upi-discount-note').classList.toggle('show', isUpi);
+    // Reset UPI field if switching away
+    if(!isUpi) {
+        const f = document.getElementById('upiId');
+        f.classList.remove('invalid','valid');
+        document.getElementById('err-upi').classList.remove('show');
+        document.getElementById('tick-upi').classList.remove('show');
+    }
+    recalcCheckout();
+}
+// keep old name as alias so existing onchange refs don't break
+function toggleUpiField() { selectPayment(document.getElementById('payMethod').value); }
+
+// ── FORM VALIDATION ──
+// ── REAL-TIME VALIDATION HELPER ──
+function liveValidate(fieldId, errId, tickId, testFn, errMsg) {
+    const field = document.getElementById(fieldId);
+    const err   = document.getElementById(errId);
+    const tick  = document.getElementById(tickId);
+    const val   = field.value;
+    const isValid = testFn(val);
+    field.classList.toggle('invalid', !isValid && val.length > 0);
+    field.classList.toggle('valid',    isValid);
+    if(err) { err.textContent = errMsg; err.classList.toggle('show', !isValid && val.length > 0); }
+    if(tick) tick.classList.toggle('show', isValid);
+}
+
+function validateCheckout() {
+    let valid = true;
+    const name    = document.getElementById('custName').value.trim();
+    const phone   = document.getElementById('custPhone').value.trim();
+    const houseNo = document.getElementById('custHouseNo').value.trim();
+    const street  = document.getElementById('custStreet').value.trim();
+    const city    = document.getElementById('custCity').value.trim();
+    const pin     = document.getElementById('custPin').value.trim();
+    const state   = document.getElementById('custState').value;
+    const pay     = document.getElementById('payMethod').value;
+    const upi     = document.getElementById('upiId').value.trim();
+
+    function forceErr(fieldId, errId, tickId, show, msg) {
+        const field = document.getElementById(fieldId);
+        const err   = document.getElementById(errId);
+        const tick  = document.getElementById(tickId);
+        field.classList.toggle('invalid', show);
+        field.classList.toggle('valid', !show && field.value.trim().length > 0);
+        if(err) { err.textContent = msg; err.classList.toggle('show', show); }
+        if(tick) tick.classList.toggle('show', !show && field.value.trim().length > 0);
+        if(show) valid = false;
+    }
+
+    forceErr('custName',    'err-name',    'tick-name',    name.length < 2,                         'Please enter your full name');
+    forceErr('custPhone',   'err-phone',   'tick-phone',   !/^[6-9]\d{9}$/.test(phone),             'Enter valid 10-digit number (starts with 6-9)');
+    forceErr('custHouseNo', 'err-houseNo', 'tick-houseNo', houseNo.length < 1,                      'Please enter your house / flat number');
+    forceErr('custStreet',  'err-street',  'tick-street',  street.length < 3,                        'Please enter your street / area');
+    forceErr('custCity',    'err-city',    'tick-city',    city.length < 2,                          'Enter your city');
+    forceErr('custPin',     'err-pin',     'tick-pin',     !/^\d{6}$/.test(pin),                    'Enter valid 6-digit pincode');
+    forceErr('custState',   'err-state',   'tick-state',   state === '',                             'Please select your state');
+    if(pay === 'UPI') forceErr('upiId', 'err-upi', 'tick-upi', !/^[\w.\-+]+@[\w]+$/.test(upi), 'Enter valid UPI ID (e.g. name@upi)');
+
+    if(!valid) {
+        const firstErr = document.querySelector('#orderForm .invalid');
+        if(firstErr) firstErr.focus();
+    }
+    return valid;
+}
+
+function placeOrder() {
+    if(!validateCheckout()) return;
+    const name     = document.getElementById('custName').value.trim();
+    const phone    = document.getElementById('custPhone').value.trim();
+    const houseNo  = document.getElementById('custHouseNo').value.trim();
+    const street   = document.getElementById('custStreet').value.trim();
+    const landmark = document.getElementById('custLandmark').value.trim();
+    const city     = document.getElementById('custCity').value.trim();
+    const pin      = document.getElementById('custPin').value.trim();
+    const state    = document.getElementById('custState').value;
+    const pay      = document.getElementById('payMethod').value;
+    const upi      = pay === 'UPI' ? document.getElementById('upiId').value.trim() : 'N/A';
+    const subtotal = cart.reduce((s,i) => s + i.price * i.qty, 0);
+    const shipping = subtotal >= 500 ? 0 : 70;
+    const upiDisc  = pay === 'UPI' ? Math.round(subtotal * 0.05) : 0;
+    let couponDisc = 0;
+    if(appliedCoupon) {
+        const base = subtotal - upiDisc;
+        couponDisc = appliedCoupon.type === 'flat'
+            ? Math.min(appliedCoupon.value, base)
+            : Math.round(base * appliedCoupon.value / 100);
+    }
+    const grand = subtotal - upiDisc - couponDisc + shipping;
+    const items = cart.map(i => `• ${i.name} (x${i.qty}) - ₹${(i.price*i.qty).toLocaleString()}`).join('%0A');
+    let discLines = '';
+    if(upiDisc > 0)    discLines += `%0A*UPI Discount (5%):* −₹${upiDisc}`;
+    if(couponDisc > 0) discLines += `%0A*Coupon (${appliedCoupon.code}):* −₹${couponDisc}`;
+    const shipLine = shipping === 0 ? '%0A*Shipping:* FREE 🎁' : `%0A*Shipping:* ₹${shipping}`;
+    const landmarkLine = landmark ? `%0A*Landmark:* ${landmark}` : '';
+    const msg = `*NEW ORDER — AstroTouch* 🛍️%0A%0A` +
+        `*Name:* ${name}%0A*Phone:* ${phone}%0A%0A` +
+        `*📍 Delivery Address*%0A` +
+        `*House/Flat:* ${houseNo}%0A` +
+        `*Street:* ${street}${landmarkLine}%0A` +
+        `*City:* ${city}%0A` +
+        `*State:* ${state}%0A` +
+        `*Pincode:* ${pin}%0A%0A` +
+        `*Payment:* ${pay}${pay==='UPI'?`%0A*UPI ID:* ${upi}`:''}%0A%0A` +
+        `*Items:*%0A${items}%0A%0A` +
+        `*Subtotal:* ₹${subtotal.toLocaleString()}${discLines}${shipLine}%0A*Grand Total:* ₹${grand.toLocaleString()}`;
+    window.open(`https://wa.me/918788184741?text=${msg}`, '_blank');
+    document.getElementById('checkout-view-container').style.display = 'none';
+    document.getElementById('success-view-container').style.display = 'block';
+    cart = []; appliedCoupon = null; updateCartUI();
+    // scroll will unlock when user taps Continue Shopping → closeCart()
+}
+
+function showToastMsg(msg) {
+    const t = document.getElementById('cart-toast');
+    t.innerText = msg;
+    t.classList.add('show');
+    document.getElementById('cart-icon-ui').classList.add('cart-bounce');
+    setTimeout(()=>{ t.classList.remove('show'); document.getElementById('cart-icon-ui').classList.remove('cart-bounce'); }, 2200);
+}
+
+function scrollToCategory(id) {
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ── PANDIT POPUP ──
+setTimeout(()=>{ const p=document.getElementById('pandit-popup'); if(p) p.style.transform='translateX(0)'; }, 8000);
+function hidePopup() { document.getElementById('pandit-popup').style.transform='translateX(-150%)'; }
+</script>
+</body>
+</html>

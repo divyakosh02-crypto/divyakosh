@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handwritten Kundali & Expert Guidance | DivyaKosh</title>
+    <style>
+        :root {
+            --primary-orange: #FF6B00;
+            --deep-orange: #E65100;
+            --text-dark: #222;
+            --white: #ffffff;
+            --soft-gold: #FFF9E1;
+            --success-gold: #D4AF37;
+            --secure-green: #2E7D32;
+            --whatsapp-green: #25D366;
+            --call-blue: #007AFF;
+            --danger-red: #D32F2F;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        body { background: var(--white); color: var(--text-dark); padding-bottom: 80px; }
+
+        /* ── HEADER ── */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 13px 18px; background: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.07); }
+        .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary-orange); text-decoration: none; }
+        .header-nav { display: flex; align-items: center; gap: 14px; }
+        .header-nav a { font-size: 0.78rem; font-weight: 700; color: var(--text-dark); text-decoration: none; text-transform: uppercase; }
+        .header-nav a.active { color: var(--primary-orange); }
+
+        /* ── SERVICE HERO ── */
+        .service-hero { background: var(--soft-gold); padding: 38px 20px 32px; text-align: center; border-bottom: 2px dashed var(--primary-orange); }
+        .no-ai-badge { display: inline-block; background: var(--danger-red); color: #fff; padding: 5px 15px; border-radius: 50px; font-size: 0.72rem; font-weight: bold; margin-bottom: 14px; letter-spacing: 1px; }
+        .service-hero h1 { font-size: 1.7rem; margin-bottom: 9px; color: #5D4037; line-height: 1.3; }
+        .service-hero p { font-size: 0.88rem; color: #666; margin-bottom: 16px; }
+        .price-tag { font-size: 2.4rem; font-weight: 900; color: var(--primary-orange); margin: 12px 0; }
+        .price-tag span { font-size: 1rem; color: #999; text-decoration: line-through; font-weight: 400; margin-left: 8px; }
+        .price-note { font-size: 0.85rem; font-weight: 600; color: #777; }
+
+        /* ── TRUST BADGES ── */
+        .trust-strip { display: flex; justify-content: center; gap: 20px; padding: 14px 16px; background: #fff; border-bottom: 1px solid #f0f0f0; flex-wrap: wrap; }
+        .trust-badge { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: #555; }
+        .trust-badge span:first-child { font-size: 1rem; }
+
+        /* ── HANDWRITTEN SPECIAL ── */
+        .handwritten-special { background: #fff5ee; padding: 22px 18px; margin: 18px 16px; border-radius: 14px; text-align: center; border: 1px solid #ffccbc; }
+        .handwritten-special h2 { font-size: 1.25rem; margin-bottom: 9px; color: #bf360c; }
+        .handwritten-special p { font-size: 0.85rem; color: #777; line-height: 1.5; }
+
+        /* ── HIGHLIGHTS ── */
+        .highlight-container { padding: 8px 16px 22px; }
+        .feature-box { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; padding: 14px; background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-left: 5px solid var(--primary-orange); }
+        .feature-icon { font-size: 1.5rem; flex-shrink: 0; }
+        .feature-box h3 { font-size: 0.95rem; margin-bottom: 4px; color: var(--primary-orange); }
+        .feature-box p { font-size: 0.82rem; color: #555; line-height: 1.45; }
+
+        /* ── PROCESS STEPS ── */
+        .process-section { padding: 8px 16px 22px; }
+        .process-section h2 { font-size: 1rem; margin-bottom: 14px; color: #333; }
+        .step-row { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
+        .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--primary-orange); color: #fff; font-weight: 800; font-size: 0.88rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .step-content h4 { font-size: 0.88rem; font-weight: 700; color: #333; margin-bottom: 3px; }
+        .step-content p { font-size: 0.78rem; color: #777; line-height: 1.4; }
+
+        /* ── SAMPLE KUNDALI ── */
+        .sample-section { padding: 8px 16px 22px; }
+        .sample-section h2 { font-size: 1rem; margin-bottom: 12px; }
+        .sample-card { background: linear-gradient(135deg, #fff8f0, #fff0e0); border: 1px solid #ffccbc; border-radius: 14px; padding: 20px; text-align: center; }
+        .sample-card .sample-icon { font-size: 3rem; margin-bottom: 10px; }
+        .sample-card h3 { font-size: 0.95rem; color: #bf360c; margin-bottom: 6px; }
+        .sample-card p { font-size: 0.78rem; color: #888; line-height: 1.5; }
+        .sample-features { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+        .sample-feature { background: #fff; border-radius: 8px; padding: 9px 10px; font-size: 0.72rem; color: #555; font-weight: 600; border: 1px solid #ffe0c0; }
+        .sample-feature span { color: var(--primary-orange); margin-right: 5px; }
+
+        /* ── REVIEWS ── */
+        .reviews-section { padding: 8px 16px 22px; }
+        .reviews-section h2 { font-size: 1rem; margin-bottom: 14px; }
+        .review-card { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .review-stars { color: #FF9800; font-size: 0.85rem; margin-bottom: 6px; }
+        .review-text { font-size: 0.82rem; color: #444; line-height: 1.6; margin-bottom: 8px; }
+        .review-footer { display: flex; justify-content: space-between; align-items: center; }
+        .review-name { font-size: 0.75rem; font-weight: 700; color: #333; }
+        .review-date { font-size: 0.68rem; color: #aaa; }
+        .verified { font-size: 0.65rem; color: var(--secure-green); font-weight: 600; }
+
+        /* ── FAQ ── */
+        .faq-section { padding: 8px 16px 22px; }
+        .faq-section h2 { font-size: 1rem; margin-bottom: 14px; }
+        .faq-item { border: 1px solid #eee; border-radius: 10px; margin-bottom: 9px; overflow: hidden; }
+        .faq-question { padding: 13px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: #fafafa; }
+        .faq-question .faq-icon { color: var(--primary-orange); font-size: 1rem; transition: transform 0.3s; }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; font-size: 0.8rem; color: #666; line-height: 1.6; padding: 0 14px; }
+        .faq-answer.open { max-height: 200px; padding: 12px 14px; }
+        .faq-icon.rotated { transform: rotate(45deg); }
+
+        /* ── CTA ── */
+        .booking-section { padding: 8px 16px 20px; background: #fff; text-align: center; }
+        .btn-large { display: block; width: 100%; background: var(--primary-orange); color: #fff; text-align: center; padding: 17px; border-radius: 10px; font-size: 1.05rem; font-weight: bold; border: none; cursor: pointer; box-shadow: 0 4px 15px rgba(255,107,0,0.3); transition: 0.2s; font-family: inherit; animation: pulse-orange 2.5s infinite; }
+        @keyframes pulse-orange { 0%,100%{transform:scale(1)} 50%{transform:scale(1.02)} }
+        .or-text { text-align: center; color: #aaa; font-size: 0.78rem; margin: 12px 0; }
+        .btn-wa { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; background: var(--whatsapp-green); color: #fff; padding: 14px; border-radius: 10px; font-size: 0.95rem; font-weight: bold; border: none; cursor: pointer; font-family: inherit; text-decoration: none; }
+
+        /* ── FLOATING SUPPORT ── */
+        .support-wrapper { position: fixed; bottom: 20px; right: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; }
+        .support-btn { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 4px 10px rgba(0,0,0,0.2); transition: transform 0.2s ease; position: relative; }
+        .support-btn:active { transform: scale(0.9); }
+        .whatsapp-bg { background: var(--whatsapp-green); }
+        .whatsapp-bg svg { width: 26px; height: 26px; fill: #fff; }
+        .call-bg { background: var(--call-blue); }
+        .call-bg svg { width: 22px; height: 22px; fill: #fff; }
+        .badge { position: absolute; top: -2px; right: -2px; background: #f00; color: #fff; font-size: 10px; font-weight: bold; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; animation: pulse-badge 1.5s infinite; }
+        @keyframes pulse-badge { 0%,100%{transform:scale(1)} 50%{transform:scale(1.2)} }
+
+        /* ── BACK TO TOP ── */
+        #backToTop { position: fixed; bottom: 20px; left: 15px; width: 40px; height: 40px; background: var(--primary-orange); color: #fff; border-radius: 50%; display: none; align-items: center; justify-content: center; text-decoration: none; font-size: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 9999; transition: opacity 0.3s; }
+
+        /* ── MODALS ── */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; z-index: 2000; justify-content: center; align-items: flex-end; }
+        .modal-overlay.open { display: flex; }
+        .modal-content { background: #fff; width: 100%; max-width: 500px; padding: 26px 18px; border-radius: 20px 20px 0 0; animation: slideUp 0.3s ease-out; min-height: 300px; max-height: 90vh; overflow-y: auto; }
+        @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+        .modal-header h3 { color: var(--deep-orange); font-size: 1.15rem; }
+        .close-modal { font-size: 1.5rem; color: #999; cursor: pointer; border: none; background: none; line-height: 1; padding: 4px; }
+
+        /* ── KUNDALI FORM ── */
+        .kundali-form { display: flex; flex-direction: column; gap: 14px; }
+        .kundali-form label { display: block; font-size: 0.75rem; font-weight: bold; margin-bottom: 5px; color: #666; text-transform: uppercase; }
+        .kundali-form input[type="text"],
+        .kundali-form input[type="date"],
+        .kundali-form input[type="time"],
+        .kundali-form input[type="tel"],
+        .kundali-form select { width: 100%; padding: 11px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.9rem; outline-color: var(--primary-orange); font-family: inherit; transition: border-color 0.2s; }
+        .kundali-form input.invalid, .kundali-form select.invalid { border-color: var(--danger-red); }
+        .field-error { font-size: 0.7rem; color: var(--danger-red); margin-top: 3px; display: none; }
+        .field-error.show { display: block; }
+        .checkbox-container { display: flex; align-items: flex-start; gap: 8px; cursor: pointer; font-size: 0.83rem; color: #555; }
+        .checkbox-container input { width: 18px; height: 18px; accent-color: var(--primary-orange); flex-shrink: 0; margin-top: 2px; }
+        .submit-btn { width: 100%; background: var(--primary-orange); color: #fff; border: none; padding: 15px; border-radius: 8px; font-weight: bold; font-size: 1.05rem; cursor: pointer; transition: 0.3s; font-family: inherit; }
+        .submit-btn:disabled { background: #ccc; cursor: not-allowed; }
+        .privacy-note { margin-top: 12px; font-size: 0.72rem; color: var(--secure-green); display: flex; align-items: center; justify-content: center; gap: 5px; background: #f1f8f1; padding: 8px; border-radius: 5px; }
+
+        /* ── SUCCESS ── */
+        #successMessage { display: none; text-align: center; padding: 28px 10px; }
+        .success-icon { font-size: 56px; display: block; margin-bottom: 14px; }
+        #successMessage h2 { font-size: 1.7rem; color: var(--text-dark); margin-bottom: 8px; }
+        #successMessage p { font-size: 0.92rem; color: #666; line-height: 1.6; }
+        .btn-close-final { margin-top: 22px; background: #eee; color: #444; border: none; padding: 10px 26px; border-radius: 50px; font-weight: bold; cursor: pointer; font-family: inherit; }
+        .whatsapp-success-btn { margin-top: 12px; background: var(--whatsapp-green); color: #fff; border: none; padding: 12px 26px; border-radius: 50px; font-weight: bold; cursor: pointer; font-family: inherit; font-size: 0.9rem; }
+
+        /* ── TERMS MODAL ── */
+        .terms-text p { margin-bottom: 10px; font-size: 0.83rem; color: #555; line-height: 1.5; }
+        .terms-text p strong { color: #333; }
+
+        footer { text-align: center; padding: 35px 20px; font-size: 0.78rem; color: #999; background: #222; }
+        footer a { color: var(--primary-orange); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <a href="DivyaKosh.html" class="logo">DivyaKosh</a>
+    <nav class="header-nav">
+        <a href="DivyaKosh.html">Shop</a>
+        <a href="kundali-service.html" class="active">Astrology</a>
+    </nav>
+</header>
+
+<!-- SERVICE HERO -->
+<section class="service-hero">
+    <div class="no-ai-badge">✦ AUTHENTIC VEDIC TRADITION ✦</div>
+    <h1>Personalized Handwritten<br>Kundali & Guidance</h1>
+    <p>Talk to our expert Astrologers. Real charts, real answers — not AI.</p>
+    <div class="price-tag">₹251 <span>₹999</span></div>
+    <p class="price-note">Per Detailed Kundali Analysis</p>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+    <div class="trust-badge"><span>✍️</span><span>Handwritten Chart</span></div>
+    <div class="trust-badge"><span>🚫</span><span>No AI Reports</span></div>
+    <div class="trust-badge"><span>🔒</span><span>100% Confidential</span></div>
+    <div class="trust-badge"><span>⭐</span><span>4.9/5 Rating</span></div>
+</div>
+
+<!-- HANDWRITTEN SPECIAL -->
+<div class="handwritten-special">
+    <h2>🚫 Zero AI, 100% Real Pandit</h2>
+    <p style="font-style:italic">"Every Kundali is <strong>personally handwritten</strong> and analyzed by a Senior Vedic Pandit with 15+ years experience."</p>
+</div>
+
+<!-- FEATURES -->
+<section class="highlight-container">
+    <div class="feature-box">
+        <div class="feature-icon">✍️</div>
+        <div><h3>Real Handwritten Kundali</h3><p>Your Janampatri is hand-sketched by experts, focusing on your specific planetary alignments and birth chart positions.</p></div>
+    </div>
+    <div class="feature-box">
+        <div class="feature-icon">🗣️</div>
+        <div><h3>Deep Personalized Explanation</h3><p>We don't just give a chart — our astrologers explain your Doshas, Dashas, and Yoga in simple, clear language.</p></div>
+    </div>
+    <div class="feature-box">
+        <div class="feature-icon">❓</div>
+        <div><h3>Unlimited Questions</h3><p>Ask about career, marriage, health, or wealth. We ensure every doubt is answered with clarity and patience.</p></div>
+    </div>
+    <div class="feature-box">
+        <div class="feature-icon">💎</div>
+        <div><h3>Personalized Stone & Rudraksha Guidance</h3><p>Get expert recommendations on which Rudraksha, crystal, or gemstone is right for you based on your exact birth chart.</p></div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process-section">
+    <h2>📋 How It Works</h2>
+    <div class="step-row"><div class="step-num">1</div><div class="step-content"><h4>Fill Your Birth Details</h4><p>Enter your name, date, time & place of birth through our secure form.</p></div></div>
+    <div class="step-row"><div class="step-num">2</div><div class="step-content"><h4>Pay ₹251 via WhatsApp</h4><p>Our team confirms your booking via WhatsApp and guides you through payment.</p></div></div>
+    <div class="step-row"><div class="step-num">3</div><div class="step-content"><h4>Pandit Prepares Your Chart</h4><p>Your Senior Pandit personally handwrites your complete Kundali within 24 hours.</p></div></div>
+    <div class="step-row"><div class="step-num">4</div><div class="step-content"><h4>Receive & Consult</h4><p>Get your chart on WhatsApp and have a detailed Q&A session with the Pandit.</p></div></div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section class="sample-section">
+    <h2>📜 What's Included</h2>
+    <div class="sample-card">
+        <div class="sample-icon">🕉️</div>
+        <h3>Your Complete Vedic Kundali Package</h3>
+        <p>Everything you need to understand your destiny, health, career and relationships.</p>
+        <div class="sample-features">
+            <div class="sample-feature"><span>✓</span>Janampatri Chart</div>
+            <div class="sample-feature"><span>✓</span>Dasha Analysis</div>
+            <div class="sample-feature"><span>✓</span>Dosha Identification</div>
+            <div class="sample-feature"><span>✓</span>Yoga & Strength</div>
+            <div class="sample-feature"><span>✓</span>Gemstone Advice</div>
+            <div class="sample-feature"><span>✓</span>Rudraksha Guide</div>
+            <div class="sample-feature"><span>✓</span>Career Insights</div>
+            <div class="sample-feature"><span>✓</span>Marriage Timing</div>
+        </div>
+    </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+    <h2>⭐ What Our Customers Say</h2>
+    <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Kundali consultation at ₹251 was genuinely life-changing. Pandit Ji explained every aspect clearly — no AI nonsense. My real handwritten chart arrived within a day!"</p>
+        <div class="review-footer"><div><div class="review-name">Meera T. · Pune</div><div class="verified">✓ Verified Purchase</div></div><div class="review-date">Feb 2026</div></div>
+    </div>
+    <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I've tried many online astrology apps but DivyaKosh is different — the Pandit actually spoke to me on WhatsApp, answered all my marriage-related questions patiently!"</p>
+        <div class="review-footer"><div><div class="review-name">Kavitha S. · Chennai</div><div class="verified">✓ Verified Purchase</div></div><div class="review-date">Jan 2026</div></div>
+    </div>
+    <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Pandit Ji recommended a specific Rudraksha for me. Within 3 weeks of wearing it I got a job promotion! Highly recommend DivyaKosh to everyone."</p>
+        <div class="review-footer"><div><div class="review-name">Suresh K. · Hyderabad</div><div class="verified">✓ Verified Purchase</div></div><div class="review-date">Mar 2026</div></div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>Will I really get a handwritten Kundali?</span><span class="faq-icon">+</span></div><div class="faq-answer">Yes, absolutely. Every single Kundali is personally handwritten by a Senior Vedic Pandit. We never use any AI or automated software for charts — that is our core promise.</div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>What if I don't know my birth time?</span><span class="faq-icon">+</span></div><div class="faq-answer">No problem! You can select "Don't know exact time" in the form. Our Pandit will use Prasna (question-based) astrology and the approximate window to prepare your chart.</div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>How soon will I receive my chart?</span><span class="faq-icon">+</span></div><div class="faq-answer">Your handwritten Kundali will be delivered to your WhatsApp within 24 hours of booking confirmation and payment receipt.</div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>Is my personal information safe?</span><span class="faq-icon">+</span></div><div class="faq-answer">Completely. Your birth details are used strictly for Kundali preparation only. We never share, sell, or misuse any personal information. All communication is end-to-end encrypted via WhatsApp.</div></div>
+    <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)"><span>Can I ask follow-up questions?</span><span class="faq-icon">+</span></div><div class="faq-answer">Yes! After receiving your chart, you get an unlimited Q&A session with the Pandit via WhatsApp. Ask about career, marriage, health, doshas — anything that matters to you.</div></div>
+</section>
+
+<!-- CTA -->
+<section class="booking-section">
+    <button class="btn-large" onclick="openForm()">📜 Get My Handwritten Kundali — ₹251</button>
+    <div class="or-text">— OR —</div>
+    <a href="https://wa.me/918788184741?text=Hi%20DivyaKosh!%20I%20want%20to%20book%20a%20Kundali%20consultation" class="btn-wa" target="_blank">
+        💬 Chat on WhatsApp Directly
+    </a>
+    <p style="text-align:center;margin-top:14px;font-size:0.78rem;color:#aaa">🔒 100% Private & Confidential Consultation</p>
+</section>
+
+<!-- BACK TO TOP -->
+<a href="#" id="backToTop" title="Back to top">↑</a>
+
+<!-- FLOATING SUPPORT -->
+<div class="support-wrapper">
+    <a href="tel:8788184741" class="support-btn call-bg" title="Call us">
+        <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </a>
+    <a href="https://wa.me/qr/ZDDISJRBL3SLG1" class="support-btn whatsapp-bg" target="_blank" title="WhatsApp">
+        <div class="badge">1</div>
+        <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217s.231.001.332.005c.109.004.258-.041.404.308.159.386.542 1.32.588 1.416.046.096.077.208.014.332-.063.124-.095.203-.189.313-.095.11-.198.245-.283.329-.096.096-.197.201-.085.392.112.191.498.818 1.07 1.322.738.65 1.36.853 1.551.948.191.096.303.079.416-.051.114-.13.485-.567.615-.76.13-.193.26-.162.441-.096s1.142.538 1.337.635c.195.096.325.144.373.226.048.08.048.465-.096.87z"/></svg>
+    </a>
+</div>
+
+<!-- BOOKING FORM MODAL -->
+<div class="modal-overlay" id="formModal" onclick="if(event.target===this)closeForm()">
+    <div class="modal-content">
+        <div id="modalMainContent">
+            <div class="modal-header">
+                <h3>✍️ Enter Birth Details</h3>
+                <button class="close-modal" onclick="closeForm()">×</button>
+            </div>
+            <form class="kundali-form" id="kundaliDetailsForm" novalidate onsubmit="submitKundali(event)">
+                <div>
+                    <label>Full Name *</label>
+                    <input type="text" id="userName" placeholder="Enter full name">
+                    <span class="field-error" id="k-err-name">Please enter your full name</span>
+                </div>
+                <div>
+                    <label>Phone Number *</label>
+                    <input type="tel" id="userPhone" placeholder="10-digit mobile number" maxlength="10">
+                    <span class="field-error" id="k-err-phone">Enter valid 10-digit mobile number</span>
+                </div>
+                <div>
+                    <label>Date of Birth *</label>
+                    <input type="date" id="userDOB">
+                    <span class="field-error" id="k-err-dob">Please select your date of birth</span>
+                </div>
+                <div>
+                    <label>Birth Time *</label>
+                    <input type="time" id="userTime">
+                    <span class="field-error" id="k-err-time">Please enter birth time (or check box below)</span>
+                </div>
+                <label class="checkbox-container">
+                    <input type="checkbox" id="unknownTime" onchange="toggleTimeField()">
+                    <span>I don't know my exact birth time</span>
+                </label>
+                <div>
+                    <label>Birth Place *</label>
+                    <input type="text" id="userPlace" placeholder="City, State (e.g. Pune, Maharashtra)">
+                    <span class="field-error" id="k-err-place">Please enter your birth place</span>
+                </div>
+                <div>
+                    <label>Consultation Language</label>
+                    <select id="userLang">
+                        <option value="Hindi">Hindi</option>
+                        <option value="English">English</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Marathi">Marathi</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Your Main Concern (Optional)</label>
+                    <input type="text" id="userConcern" placeholder="e.g. Marriage, Career, Health">
+                </div>
+                <label class="checkbox-container">
+                    <input type="checkbox" id="agreeTerms" onchange="toggleSubmitBtn()">
+                    <span>I agree to the <a href="javascript:void(0)" onclick="openTerms()" style="color:var(--primary-orange);font-weight:bold">Terms & Conditions</a></span>
+                </label>
+                <span class="field-error" id="k-err-terms">Please agree to terms & conditions</span>
+                <button type="submit" class="submit-btn" id="submitBtn" disabled>Submit & Book Consultation →</button>
+                <div class="privacy-note"><span>🔒</span> 256-bit SSL Secured · Details kept strictly confidential</div>
+            </form>
+        </div>
+        <!-- Success -->
+        <div id="successMessage">
+            <span class="success-icon">✨</span>
+            <h2>Booking Confirmed!</h2>
+            <p>Thank you! Our <strong>DivyaKosh Pandit</strong> will contact you on WhatsApp within <strong>2 hours</strong> to confirm your session.</p>
+            <button class="whatsapp-success-btn" onclick="sendToWhatsApp()">💬 Send Details on WhatsApp</button>
+            <br>
+            <button class="btn-close-final" onclick="closeForm()">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- TERMS MODAL -->
+<div class="modal-overlay" id="termsPopup" onclick="if(event.target===this)closeTerms()">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Terms & Conditions</h3>
+            <button class="close-modal" onclick="closeTerms()">×</button>
+        </div>
+        <div class="terms-text">
+            <p><strong>1. Privacy Policy:</strong> Your birth details and personal information are strictly confidential and used only for Kundali preparation. We do not share data with any third party.</p>
+            <p><strong>2. Accuracy:</strong> Results are based on the information you provide. For best accuracy, ensure birth time and location are correct.</p>
+            <p><strong>3. Consultation Process:</strong> You will receive a confirmation call/WhatsApp within 24 hours of form submission. Kundali delivery within 24 hours of payment.</p>
+            <p><strong>4. Refund Policy:</strong> In case of inability to provide service, a full refund will be processed within 3-5 business days.</p>
+            <p><strong>5. Disclaimer:</strong> Astrology is for guidance purposes only. DivyaKosh does not guarantee specific life outcomes. Decisions remain the user's personal responsibility.</p>
+        </div>
+        <button class="submit-btn" onclick="closeTerms()" style="margin-top:18px">I Understand & Accept</button>
+    </div>
+</div>
+
+<footer>
+    <p style="font-weight:bold;color:var(--primary-orange);font-size:1rem">DivyaKosh</p>
+    <p style="margin-top:6px">© 2026 DivyaKosh | India's Sacred Treasury of Crystals & Malas</p>
+    <p style="margin-top:8px"><a href="DivyaKosh.html">Shop</a> · <a href="Rashi.html">Rashi Guide</a></p>
+</footer>
+
+<script>
+    // ── BACK TO TOP ──
+    const backBtn = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        backBtn.style.display = (window.scrollY > 300) ? 'flex' : 'none';
+    });
+
+    // ── FAQ ──
+    function toggleFaq(el) {
+        const answer = el.nextElementSibling;
+        const icon = el.querySelector('.faq-icon');
+        answer.classList.toggle('open');
+        icon.classList.toggle('rotated');
+    }
+
+    // ── MODAL ──
+    function openForm() {
+        document.getElementById('formModal').classList.add('open');
+        document.getElementById('modalMainContent').style.display = 'block';
+        document.getElementById('successMessage').style.display = 'none';
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('agreeTerms').checked = false;
+    }
+    function closeForm() { document.getElementById('formModal').classList.remove('open'); }
+    function openTerms() { document.getElementById('termsPopup').classList.add('open'); }
+    function closeTerms() { document.getElementById('termsPopup').classList.remove('open'); }
+
+    function toggleTimeField() {
+        const timeInput = document.getElementById('userTime');
+        const checked = document.getElementById('unknownTime').checked;
+        timeInput.disabled = checked;
+        timeInput.required = !checked;
+        timeInput.style.opacity = checked ? '0.4' : '1';
+        if(checked) { timeInput.classList.remove('invalid'); document.getElementById('k-err-time').classList.remove('show'); }
+    }
+
+    function toggleSubmitBtn() {
+        document.getElementById('submitBtn').disabled = !document.getElementById('agreeTerms').checked;
+    }
+
+    // ── FORM VALIDATION ──
+    let bookingData = {};
+    function validateKundaliForm() {
+        let valid = true;
+        const name  = document.getElementById('userName').value.trim();
+        const phone = document.getElementById('userPhone').value.trim();
+        const dob   = document.getElementById('userDOB').value;
+        const time  = document.getElementById('userTime').value;
+        const unknownTime = document.getElementById('unknownTime').checked;
+        const place = document.getElementById('userPlace').value.trim();
+        const agreed = document.getElementById('agreeTerms').checked;
+
+        function setErr(errId, fieldId, show) {
+            document.getElementById(errId).classList.toggle('show', show);
+            const field = document.getElementById(fieldId);
+            if(field) field.classList.toggle('invalid', show);
+            if(show) valid = false;
+        }
+        setErr('k-err-name',  'userName',  name.length < 2);
+        setErr('k-err-phone', 'userPhone', !/^[6-9]\d{9}$/.test(phone));
+        setErr('k-err-dob',   'userDOB',   !dob);
+        setErr('k-err-time',  'userTime',  !unknownTime && !time);
+        setErr('k-err-place', 'userPlace', place.length < 2);
+        if(!agreed) { document.getElementById('k-err-terms').classList.add('show'); valid = false; }
+        else document.getElementById('k-err-terms').classList.remove('show');
+
+        if(valid) {
+            bookingData = { name, phone, dob, time: unknownTime ? 'Unknown' : time, place,
+                lang: document.getElementById('userLang').value,
+                concern: document.getElementById('userConcern').value.trim() || 'General consultation' };
+        }
+        return valid;
+    }
+
+    function submitKundali(e) {
+        e.preventDefault();
+        if(!validateKundaliForm()) return;
+        document.getElementById('modalMainContent').style.display = 'none';
+        document.getElementById('successMessage').style.display = 'block';
+    }
+
+    function sendToWhatsApp() {
+        const d = bookingData;
+        const msg = `*KUNDALI BOOKING — DivyaKosh* ✍️%0A%0A` +
+                    `*Name:* ${d.name}%0A*Phone:* ${d.phone}%0A*DOB:* ${d.dob}%0A*Birth Time:* ${d.time}%0A*Birth Place:* ${d.place}%0A*Language:* ${d.lang}%0A*Main Concern:* ${d.concern}%0A%0A*Package:* Handwritten Kundali @ ₹251%0A%0APlease confirm my booking and guide me for payment. 🙏`;
+        window.open(`https://wa.me/918788184741?text=${msg}`, '_blank');
+    }
+</script>
+</body>
+</html>

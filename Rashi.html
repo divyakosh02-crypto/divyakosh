@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rashi — Stones by Zodiac | DivyaKosh</title>
+    <style>
+        :root {
+            --primary-orange: #FF6B00;
+            --deep-orange: #E65100;
+            --text-dark: #222;
+            --white: #ffffff;
+            --light-gray: #f4f4f4;
+            --danger-red: #D32F2F;
+            --deep-brown: #3e2723;
+            --whatsapp-green: #25D366;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Helvetica Neue', Arial, sans-serif; }
+        body { background: var(--white); color: var(--text-dark); padding-bottom: 80px; }
+
+        /* ── HEADER ── */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 0 18px; background: #fff; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.07); height: 56px; }
+        .header-left { display: flex; align-items: center; gap: 10px; }
+        .back-btn { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 10px; background: #FFF0E0; border: none; cursor: pointer; color: var(--primary-orange); font-size: 1.4rem; font-weight: 700; text-decoration: none; flex-shrink: 0; transition: background 0.15s; line-height: 1; }
+        .back-btn:active { background: #FFE0C0; }
+        .logo { font-size: 1.3rem; font-weight: 800; color: var(--primary-orange); text-decoration: none; }
+        .header-right { display: flex; align-items: center; gap: 6px; }
+        .home-pill { font-size: 0.72rem; font-weight: 700; color: #888; text-decoration: none; text-transform: uppercase; letter-spacing: 0.4px; padding: 5px 10px; border: 1px solid #eee; border-radius: 20px; background: #fafafa; white-space: nowrap; }
+        .home-pill:active { background: #FFF0E0; color: var(--primary-orange); border-color: #F5C88A; }
+        .cart-icon-container { position: relative; cursor: pointer; padding: 5px; }
+        .cart-count { position: absolute; top: -2px; right: -2px; background: var(--danger-red); color: #fff; font-size: 10px; padding: 2px 5px; border-radius: 50%; font-weight: bold; }
+        .cart-bounce { animation: cart-bounce 0.4s ease; }
+        @keyframes cart-bounce { 0%,100%{transform:scale(1)} 50%{transform:scale(1.3)} }
+
+        /* ── TOAST ── */
+        #cart-toast { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 11px 22px; border-radius: 50px; font-size: 0.85rem; font-weight: bold; z-index: 3000; transition: top 0.4s cubic-bezier(0.18,0.89,0.32,1.28); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+        #cart-toast.show { top: 20px; }
+
+        /* ── RASHI TABS ── */
+        .rashi-tabs { display: flex; overflow-x: auto; background: #fff; position: sticky; top: 56px; z-index: 999; border-bottom: 1px solid #ddd; padding: 10px 8px; scrollbar-width: none; gap: 6px; }
+        .rashi-tabs::-webkit-scrollbar { display: none; }
+        .tab-btn { padding: 7px 16px; border: 1px solid #eee; border-radius: 20px; background: var(--light-gray); white-space: nowrap; cursor: pointer; font-weight: 600; font-size: 0.8rem; transition: 0.2s; font-family: inherit; }
+        .tab-btn.active { background: var(--primary-orange); color: #fff; border-color: var(--primary-orange); }
+
+        /* ── MAIN ── */
+        .container { padding: 18px 16px; max-width: 600px; margin: 0 auto; }
+        .main-heading { font-size: 1.3rem; color: var(--deep-brown); margin-bottom: 20px; border-left: 5px solid var(--primary-orange); padding-left: 14px; line-height: 1.3; }
+
+        /* ── CAROUSEL ── */
+        .carousel-container { width: 100%; position: relative; overflow: hidden; border-radius: 14px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-bottom: 22px; }
+        .carousel-track { display: flex; transition: transform 0.6s ease; }
+        .carousel-item { width: 100%; flex-shrink: 0; }
+        .img-placeholder { width: 100%; height: 280px; background: linear-gradient(135deg, #fff8f0, #ffe8d6); display: flex; align-items: center; justify-content: center; font-size: 5rem; }
+        .carousel-arrows { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; display: flex; justify-content: space-between; padding: 0 10px; pointer-events: none; }
+        .carousel-arrow { background: rgba(255,255,255,0.85); border: none; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; pointer-events: all; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+        .carousel-dots { display: flex; justify-content: center; gap: 7px; position: absolute; bottom: 10px; width: 100%; }
+        .dot { width: 7px; height: 7px; background: rgba(255,255,255,0.6); border-radius: 50%; cursor: pointer; transition: all 0.2s; }
+        .dot.active { background: var(--primary-orange); width: 18px; border-radius: 8px; }
+
+        /* ── DESCRIPTION ── */
+        .description-box { margin-bottom: 16px; }
+        .description-box p { font-size: 0.88rem; color: #555; line-height: 1.6; margin-bottom: 10px; }
+        .benefits-list { list-style: none; }
+        .benefits-list li { font-size: 0.85rem; color: #444; padding: 4px 0; }
+        .benefits-list li::before { content: "•"; color: var(--primary-orange); margin-right: 9px; font-weight: bold; }
+
+        /* ── CONSULT ── */
+        .consult-note { background: #fff5f5; border: 1px dashed var(--danger-red); padding: 11px; border-radius: 8px; color: var(--danger-red); text-align: center; margin-bottom: 16px; font-size: 0.83rem; font-weight: 600; }
+        .btn-consult { display: block; width: 100%; background: var(--deep-brown); color: #fff; text-align: center; text-decoration: none; padding: 14px; border-radius: 10px; font-weight: 700; margin-bottom: 18px; font-size: 0.95rem; }
+
+        /* ── ACTION ROW ── */
+        .action-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 9px; margin-bottom: 20px; }
+        .qty-controls { display: flex; align-items: center; justify-content: space-between; background: var(--light-gray); border-radius: 8px; padding: 5px 12px; }
+        .qty-controls button { background: none; border: none; font-size: 1.2rem; cursor: pointer; color: var(--primary-orange); font-weight: bold; padding: 2px 6px; }
+        .qty-controls span { font-weight: bold; font-size: 0.9rem; }
+        .add-cart-btn { background: #fff; color: var(--primary-orange); border: 2px solid var(--primary-orange); border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+        .buy-now-btn { background: var(--primary-orange); color: #fff; border: none; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer; font-family: inherit; }
+        .wish-btn-rashi { display: flex; align-items: center; justify-content: center; gap: 5px; background: #fff; color: #c04a00; border: 1.5px solid #ffe0c0; border-radius: 8px; font-size: 0.8rem; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.2s; }
+        .wish-btn-rashi.wished { background: #fff0f0; border-color: #e57373; color: #c62828; }
+        .wish-btn-rashi.pop { animation: wishPop 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+        @keyframes wishPop { 0%{transform:scale(1)} 40%{transform:scale(1.35)} 70%{transform:scale(0.9)} 100%{transform:scale(1)} }
+
+        /* ── OTHER RASHIS ── */
+        .other-rashis { margin-top: 10px; }
+        .other-rashis h3 { font-size: 0.95rem; margin-bottom: 12px; color: #444; }
+        .rashi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .rashi-card { border: 1px solid #eee; border-radius: 10px; padding: 10px 6px; text-align: center; cursor: pointer; transition: 0.2s; background: #fafafa; }
+        .rashi-card:active { background: #fff0e5; border-color: var(--primary-orange); }
+        .rashi-card .r-icon { font-size: 1.4rem; }
+        .rashi-card .r-name { font-size: 0.62rem; font-weight: 700; color: #555; margin-top: 4px; line-height: 1.2; }
+
+        /* ── CART OVERLAY ── */
+        #cart-overlay { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.4); z-index: 1999; }
+        #cart-overlay.active { display: block; }
+        body.cart-open { overflow: hidden; touch-action: none; }
+
+        /* ── CART DRAWER ── */
+        #cart-drawer { position: fixed; top: 0; right: 0; width: min(100vw, 390px); height: 100%; background: #f7f7f7; box-shadow: -8px 0 32px rgba(0,0,0,0.14); z-index: 2000; transform: translateX(100%); transition: transform 0.32s cubic-bezier(0.4,0,0.2,1); display: flex; flex-direction: column; box-sizing: border-box; overflow-x: hidden; }
+        #cart-drawer.active { transform: translateX(0); }
+        .cart-header { display: flex; align-items: center; height: 62px; background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 10; flex-shrink: 0; }
+        .cart-header-icon { display: flex; align-items: center; justify-content: center; width: 52px; height: 100%; font-size: 1.2rem; flex-shrink: 0; border-right: 1px solid #f0f0f0; color: var(--primary-orange); }
+        .cart-header-left { display: flex; flex-direction: column; gap: 1px; padding-left: 14px; flex: 1; }
+        .cart-header-label { font-size: 0.55rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #bbb; }
+        .cart-header-title { font-size: 0.95rem; font-weight: 800; color: #1C0A00; line-height: 1; }
+        .cart-item-count-pill { background: #FFF0E0; color: var(--primary-orange); font-size: 0.62rem; font-weight: 800; padding: 4px 11px; border-radius: 20px; border: 1px solid #F5C88A; margin-right: 16px; }
+        .checkout-header { display: flex; align-items: center; height: 62px; background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 10; flex-shrink: 0; }
+        .checkout-back-btn { display: flex; align-items: center; justify-content: center; width: 52px; height: 100%; background: none; border: none; border-right: 1px solid #f0f0f0; color: var(--primary-orange); font-size: 1.4rem; cursor: pointer; flex-shrink: 0; }
+        .checkout-back-btn:active { background: #fff5ef; }
+        .checkout-header-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+        .checkout-header-title { font-size: 0.95rem; font-weight: 800; color: #1C0A00; }
+        .checkout-progress-bar { display: flex; align-items: center; gap: 6px; }
+        .checkout-step { display: flex; align-items: center; gap: 4px; font-size: 0.55rem; font-weight: 700; color: #bbb; letter-spacing: 0.3px; text-transform: uppercase; }
+        .checkout-step.active { color: var(--primary-orange); }
+        .checkout-step.done { color: #2ecc71; }
+        .checkout-step-dot { width: 6px; height: 6px; border-radius: 50%; background: #ddd; }
+        .checkout-step.active .checkout-step-dot { background: var(--primary-orange); }
+        .checkout-step.done .checkout-step-dot { background: #2ecc71; }
+        .checkout-step-line { width: 18px; height: 1.5px; background: #e0e0e0; border-radius: 2px; }
+        .checkout-secure-tag { padding: 0 14px; font-size: 0.6rem; font-weight: 800; color: #2ecc71; flex-shrink: 0; }
+        .cart-items { flex-grow: 1; overflow-y: auto; background: #f7f7f7; }
+        .cart-items::-webkit-scrollbar { width: 3px; }
+        .cart-items::-webkit-scrollbar-thumb { background: #e0d0c8; border-radius: 3px; }
+        .cart-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 8px solid #f7f7f7; font-size: 0.85rem; }
+        .cart-item:last-child { border-bottom: none; }
+        .cart-item-img { width: 72px; height: 72px; border-radius: 8px; background: #FFF6EE; border: 1px solid #f0e8df; font-size: 2rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .cart-item-info { flex-grow: 1; }
+        .cart-item-name { font-weight: 600; color: #3d3d3d; display: block; margin-bottom: 4px; font-size: 0.82rem; line-height: 1.35; }
+        .cart-item-sub { font-size: 0.78rem; color: var(--primary-orange); font-weight: 800; display: block; margin-bottom: 8px; }
+        .cart-item-bottom { display: flex; align-items: center; justify-content: space-between; }
+        .cart-qty-control { display: flex; align-items: center; border: 1px solid #e0e0e0; border-radius: 6px; overflow: hidden; background: #fff; }
+        .cart-qty-control button { width: 30px; height: 28px; background: #f7f7f7; border: none; color: var(--primary-orange); font-size: 1rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .cart-qty-control button:active { background: #ffe8d8; }
+        .cart-qty-control span { min-width: 28px; text-align: center; font-size: 0.82rem; font-weight: 700; color: #222; border-left: 1px solid #e0e0e0; border-right: 1px solid #e0e0e0; height: 28px; display: flex; align-items: center; justify-content: center; }
+        .remove-item-btn { background: none; border: none; color: #999; font-size: 0.72rem; cursor: pointer; font-weight: 600; padding: 4px 0; text-decoration: underline; }
+        .remove-item-btn:active { color: var(--danger-red); }
+        .cart-footer { background: #fff; padding: 16px 16px 20px; border-top: 8px solid #f7f7f7; margin-top: auto; }
+        .total-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f0f0f0; margin-bottom: 14px; }
+        .total-label { font-size: 0.82rem; color: #555; font-weight: 600; }
+        .total-price { font-size: 1.15rem; font-weight: 900; color: #1C0A00; }
+
+        /* ── COUPON ── */
+        .coupon-box { background: #fff; border: 1px solid #F5C88A; border-radius: 12px; padding: 11px 10px; margin-bottom: 10px; }
+        .coupon-row { display: flex; align-items: center; gap: 6px; }
+        .coupon-icon { font-size: 1rem; flex-shrink: 0; }
+        .coupon-input { flex: 1; min-width: 0; border: 1.5px solid #ddd; border-radius: 8px; padding: 8px; font-size: 0.78rem; font-family: inherit; outline-color: var(--primary-orange); font-weight: 700; letter-spacing: 1px; color: #333; }
+        .coupon-input.valid { border-color: #2e7d32; background: #f6fff6; }
+        .coupon-input.invalid { border-color: var(--danger-red); background: #fff8f8; }
+        .coupon-apply-btn { background: var(--primary-orange); color: #fff; border: none; border-radius: 8px; padding: 8px 11px; font-size: 0.72rem; font-weight: 800; cursor: pointer; font-family: inherit; flex-shrink: 0; white-space: nowrap; }
+        .coupon-apply-btn.remove { background: #eee; color: #555; }
+        .coupon-msg { font-size: 0.68rem; font-weight: 700; margin-top: 5px; min-height: 13px; }
+        .coupon-msg.success { color: #2e7d32; }
+        .coupon-msg.error { color: var(--danger-red); }
+        .coupon-chips { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+        .coupon-chip { background: #fff8f0; border: 1px dashed var(--primary-orange); border-radius: 5px; padding: 3px 8px; font-size: 0.62rem; font-weight: 800; color: var(--primary-orange); cursor: pointer; letter-spacing: 0.5px; }
+
+        /* ── ORDER SUMMARY ── */
+        .order-summary { background: #fff; border: 1px solid #eee; border-radius: 12px; padding: 11px; margin-bottom: 9px; }
+        .summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 0.78rem; color: #555; }
+        .summary-label { font-weight: 500; }
+        .summary-val { font-weight: 700; color: #333; }
+        .summary-divider { height: 1px; background: #f0f0f0; margin: 8px 0; }
+        .summary-grand { font-size: 0.92rem; font-weight: 900; color: var(--text-dark); }
+        .summary-grand span:last-child { color: var(--primary-orange); font-size: 1rem; }
+        .summary-savings { background: linear-gradient(90deg,#f6fff6,#e8f5e9); border: 1px solid #c8e6c9; border-radius: 8px; padding: 6px 9px; font-size: 0.69rem; color: #2e7d32; margin-top: 8px; text-align: center; }
+
+        /* ── CHECKOUT FORM ── */
+        .checkout-form { display: flex; flex-direction: column; gap: 11px; padding: 16px; background: #f7f7f7; }
+        .form-group { display: flex; flex-direction: column; gap: 4px; position: relative; background: #fff; padding: 12px; border-radius: 10px; }
+        .form-group label { font-size: 0.73rem; font-weight: 700; color: #555; text-transform: uppercase; }
+        .form-group input, .form-group select { width: 100%; padding: 11px 14px; border: 1px solid #ddd; border-radius: 8px; font-size: 0.85rem; outline-color: var(--primary-orange); font-family: inherit; box-sizing: border-box; transition: border-color 0.2s, box-shadow 0.2s; }
+        .form-group input.invalid, .form-group select.invalid { border-color: var(--danger-red); background: #fff8f8; }
+        .form-group input.valid, .form-group select.valid { border-color: #2e7d32; background: #f6fff6; }
+        .field-tick { position: absolute; right: 22px; top: 42px; font-size: 0.85rem; color: #2e7d32; display: none; }
+        .field-tick.show { display: block; }
+        .field-error { font-size: 0.68rem; color: var(--danger-red); margin-top: 3px; display: none; font-weight: 600; }
+        .field-error.show { display: block; }
+        .discount-note { background: #fff8f0; border: 1px dashed var(--primary-orange); border-radius: 6px; padding: 8px 10px; font-size: 0.75rem; color: var(--deep-orange); font-weight: 600; display: none; }
+        .discount-note.show { display: block; }
+        .pay-options { display: flex; gap: 9px; margin-top: 5px; }
+        .pay-card { flex: 1; border: 2px solid #e0e0e0; border-radius: 10px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; transition: border-color 0.2s, background 0.2s; background: #fafafa; position: relative; }
+        .pay-card.active { border-color: var(--primary-orange); background: #FFF6EE; }
+        .pay-card .pay-icon { font-size: 1.3rem; }
+        .pay-card .pay-logo { width: 52px; height: 28px; object-fit: contain; }
+        .pay-card .pay-name { font-size: 0.68rem; font-weight: 700; color: #444; text-align: center; line-height: 1.3; }
+        .pay-card .pay-discount { background: #2e7d32; color: #fff; font-size: 0.55rem; padding: 1px 5px; border-radius: 4px; font-weight: 800; }
+        .pay-card .pay-check { position: absolute; top: 5px; right: 7px; color: var(--primary-orange); font-size: 0.75rem; font-weight: 900; }
+        .upi-logos { display: flex; gap: 10px; margin-top: 10px; justify-content: center; flex-wrap: wrap; }
+        .upi-logo-item { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+        .upi-logo-item img { width: 38px; height: 38px; object-fit: contain; border-radius: 8px; border: 1px solid #eee; padding: 3px; background: #fff; }
+        .upi-logo-item span { font-size: 0.58rem; color: #888; font-weight: 600; }
+        .checkout-btn { width: 100%; background: var(--primary-orange); color: #fff; border: none; padding: 13px; border-radius: 8px; font-weight: 800; font-size: 0.92rem; cursor: pointer; margin-top: 4px; font-family: inherit; }
+
+        /* ── WISHLIST ── */
+        .wish-icon-container { position: relative; cursor: pointer; padding: 5px; }
+        .wish-count-badge { position: absolute; top: -3px; right: -3px; background: var(--danger-red); color: #fff; font-size: 9px; padding: 1px 4px; border-radius: 50%; font-weight: bold; display: none; }
+        .wish-count-badge.show { display: block; }
+        #wish-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 2099; }
+        #wish-overlay.active { display: block; }
+        #wish-drawer { position: fixed; top: 0; right: 0; width: 340px; height: 100%; background: #fff; z-index: 2100; transform: translateX(100%); transition: transform 0.3s ease; display: flex; flex-direction: column; box-shadow: -5px 0 20px rgba(0,0,0,0.12); }
+        #wish-drawer.active { transform: translateX(0); }
+        .wish-header { display: flex; justify-content: space-between; align-items: center; padding: 18px 18px 14px; border-bottom: 1px solid #f0f0f0; }
+        .wish-header h3 { font-size: 1rem; color: #1C0A00; display: flex; align-items: center; gap: 7px; }
+        .wish-close { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: #aaa; }
+        .wish-items { flex: 1; overflow-y: auto; padding: 12px 16px; }
+        .wish-item { display: flex; align-items: center; gap: 11px; padding: 11px 0; border-bottom: 1px solid #f5f5f5; }
+        .wish-item:last-child { border-bottom: none; }
+        .wish-item-img { width: 54px; height: 54px; border-radius: 10px; background: #FFF6EE; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.6rem; }
+        .wish-item-info { flex: 1; }
+        .wish-item-name { font-size: 0.83rem; font-weight: 700; color: #222; display: block; margin-bottom: 2px; }
+        .wish-item-price { font-size: 0.8rem; color: var(--primary-orange); font-weight: 800; }
+        .wish-item-actions { display: flex; flex-direction: column; gap: 5px; align-items: flex-end; }
+        .wish-add-btn { background: var(--primary-orange); color: #fff; border: none; border-radius: 7px; padding: 6px 12px; font-size: 0.7rem; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; }
+        .wish-remove-btn { display: flex; align-items: center; gap: 4px; background: none; border: 1px solid #f0dede; border-radius: 6px; color: #c62828; font-size: 0.65rem; font-weight: 700; cursor: pointer; font-family: inherit; padding: 4px 8px; }
+        .wish-empty { text-align: center; padding: 50px 20px; color: #bbb; }
+        .wish-empty div { font-size: 2.5rem; margin-bottom: 12px; }
+        .wish-footer { padding: 14px 16px; border-top: 1px solid #f0f0f0; }
+
+        .whatsapp-float { position: fixed; bottom: 20px; right: 20px; background: var(--whatsapp-green); color: #fff; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; text-decoration: none; z-index: 1000; box-shadow: 2px 4px 10px rgba(0,0,0,0.2); }
+        footer { padding: 25px; background: #222; color: #fff; text-align: center; }
+        footer a { color: var(--primary-orange); text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div id="cart-toast">✅ Added!</div>
+
+<!-- HEADER with back button -->
+<header>
+    <div class="header-left">
+        <a href="Divyakosh.html" class="back-btn" title="Back to DivyaKosh">‹</a>
+        <a href="Divyakosh.html" class="logo">DivyaKosh</a>
+    </div>
+    <div class="header-right">
+        <a href="DivyaKosh.html" class="home-pill">🏠 Shop</a>
+        <div class="wish-icon-container" onclick="openWishlist()">
+            <span style="font-size:1.3rem">🤍</span>
+            <span class="wish-count-badge" id="wish-count-badge">0</span>
+        </div>
+        <div class="cart-icon-container" id="cart-icon-ui" onclick="toggleCart()">
+            <span style="font-size:1.4rem">🛒</span>
+            <span class="cart-count" id="cart-count">0</span>
+        </div>
+    </div>
+</header>
+
+<!-- RASHI TABS -->
+<div class="rashi-tabs" id="tabBar">
+    <button class="tab-btn active" onclick="changeRashi('Aries')">♈ Aries</button>
+    <button class="tab-btn" onclick="changeRashi('Taurus')">♉ Taurus</button>
+    <button class="tab-btn" onclick="changeRashi('Gemini')">♊ Gemini</button>
+    <button class="tab-btn" onclick="changeRashi('Cancer')">♋ Cancer</button>
+    <button class="tab-btn" onclick="changeRashi('Leo')">♌ Leo</button>
+    <button class="tab-btn" onclick="changeRashi('Virgo')">♍ Virgo</button>
+    <button class="tab-btn" onclick="changeRashi('Libra')">♎ Libra</button>
+    <button class="tab-btn" onclick="changeRashi('Scorpio')">♏ Scorpio</button>
+    <button class="tab-btn" onclick="changeRashi('Sagittarius')">♐ Sagittarius</button>
+    <button class="tab-btn" onclick="changeRashi('Capricorn')">♑ Capricorn</button>
+    <button class="tab-btn" onclick="changeRashi('Aquarius')">♒ Aquarius</button>
+    <button class="tab-btn" onclick="changeRashi('Pisces')">♓ Pisces</button>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+    <h1 class="main-heading" id="rashiHeading">Aries (मेष) — Red Jasper & Tiger Eye</h1>
+
+    <div class="carousel-container">
+        <div class="carousel-track" id="slider"></div>
+        <div class="carousel-arrows">
+            <button class="carousel-arrow" onclick="shiftCarousel(-1)">‹</button>
+            <button class="carousel-arrow" onclick="shiftCarousel(1)">›</button>
+        </div>
+        <div class="carousel-dots" id="carousel-dots"></div>
+    </div>
+
+    <div class="description-box">
+        <p id="rashiDesc"></p>
+        <ul class="benefits-list" id="rashiBenefits"></ul>
+    </div>
+
+    <div class="consult-note">⚠️ Always wear stones only after Pandit consultation</div>
+    <a href="kundali-service.html" class="btn-consult">✍️ Consult with Pandit for Personalized Guidance</a>
+
+    <div class="action-row">
+        <div class="qty-controls">
+            <button onclick="updateQty(-1)">−</button>
+            <span id="qty">1</span>
+            <button onclick="updateQty(1)">+</button>
+        </div>
+        <button class="wish-btn-rashi" id="rashi-wish-btn" onclick="toggleRashiWish()">🤍 Save</button>
+        <button class="add-cart-btn" onclick="handleAction('add')">Add to Cart</button>
+        <button class="buy-now-btn" onclick="handleAction('buy')">Buy Now</button>
+    </div>
+
+    <div class="other-rashis">
+        <h3>Explore Other Rashis</h3>
+        <div class="rashi-grid" id="rashi-grid"></div>
+    </div>
+</div>
+
+<!-- WISHLIST -->
+<div id="wish-overlay" onclick="closeWishlist()"></div>
+<div id="wish-drawer">
+    <div class="wish-header">
+        <h3>🤍 My Wishlist <span id="wish-header-count" style="font-size:0.75rem;color:#aaa;font-weight:500"></span></h3>
+        <button class="wish-close" onclick="closeWishlist()">✕</button>
+    </div>
+    <div class="wish-items" id="wish-items-list"></div>
+    <div class="wish-footer">
+        <button class="buy-now-btn" style="width:100%;padding:11px" onclick="addAllWishToCart()">🛒 Add All to Cart</button>
+    </div>
+</div>
+
+<!-- CART -->
+<div id="cart-overlay" onclick="toggleCart()"></div>
+<div id="cart-drawer">
+    <!-- Cart View -->
+    <div id="cart-view" style="display:flex;flex-direction:column;height:100%">
+        <div class="cart-header">
+            <div class="cart-header-icon">🛒</div>
+            <div class="cart-header-left">
+                <span class="cart-header-label">DivyaKosh</span>
+                <span class="cart-header-title">Your Cart</span>
+            </div>
+            <span class="cart-item-count-pill" id="cart-header-count">0 items</span>
+            <button onclick="toggleCart()" style="background:none;border:none;font-size:1.2rem;cursor:pointer;color:#aaa;padding:0 14px 0 0;">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items-list">
+            <p style="text-align:center;color:#888;margin-top:40px;font-size:0.88rem">Your cart is empty 🛒</p>
+        </div>
+        <div class="cart-footer">
+            <div class="total-row">
+                <span class="total-label">Total Amount:</span>
+                <span class="total-price" id="cart-total">₹0</span>
+            </div>
+            <button class="buy-now-btn" style="width:100%;padding:13px;margin-bottom:9px;font-size:0.92rem" onclick="showCheckout()">Proceed to Checkout</button>
+            <p style="text-align:center;font-size:0.7rem;color:#999;cursor:pointer" onclick="clearCart()">Clear All Items</p>
+        </div>
+    </div>
+
+    <!-- Checkout View -->
+    <div id="checkout-view" style="display:none;flex-direction:column;height:100%">
+        <div class="checkout-header">
+            <button class="checkout-back-btn" onclick="showCartView()">‹</button>
+            <div class="checkout-header-center">
+                <span class="checkout-header-title">Order Details</span>
+                <div class="checkout-progress-bar">
+                    <div class="checkout-step done"><div class="checkout-step-dot"></div>Cart</div>
+                    <div class="checkout-step-line"></div>
+                    <div class="checkout-step active"><div class="checkout-step-dot"></div>Details</div>
+                    <div class="checkout-step-line"></div>
+                    <div class="checkout-step"><div class="checkout-step-dot"></div>Done</div>
+                </div>
+            </div>
+            <div class="checkout-secure-tag">🔒 Safe</div>
+        </div>
+        <div class="cart-items" style="padding-top:0">
+            <div class="checkout-form">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="custName" placeholder="Enter your full name" oninput="rashiLive('custName','err-name','tick-name',v=>v.trim().length>=2,'Enter your full name')" onblur="rashiLive('custName','err-name','tick-name',v=>v.trim().length>=2,'Enter your full name')">
+                    <span class="field-tick" id="tick-name">✓</span>
+                    <span class="field-error" id="err-name">Enter your full name</span>
+                </div>
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" id="custPhone" placeholder="10-digit mobile" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'');rashiLive('custPhone','err-phone','tick-phone',v=>/^[6-9]\d{9}$/.test(v.trim()),'Valid 10-digit number')" onblur="rashiLive('custPhone','err-phone','tick-phone',v=>/^[6-9]\d{9}$/.test(v.trim()),'Valid 10-digit number')">
+                    <span class="field-tick" id="tick-phone">✓</span>
+                    <span class="field-error" id="err-phone">Valid 10-digit number (starts with 6-9)</span>
+                </div>
+                <div style="background:#FFF6EE;border-radius:10px;padding:8px 12px;margin-bottom:-4px">
+                    <span style="font-size:0.68rem;font-weight:800;color:#E85D00;text-transform:uppercase;letter-spacing:1px">📍 Delivery Address</span>
+                </div>
+                <div class="form-group">
+                    <label>House / Flat No. *</label>
+                    <input type="text" id="custHouseNo" placeholder="e.g. Flat 4B, Shree Sai Bldg" oninput="rashiLive('custHouseNo','err-houseNo','tick-houseNo',v=>v.trim().length>=1,'Enter house/flat number')" onblur="rashiLive('custHouseNo','err-houseNo','tick-houseNo',v=>v.trim().length>=1,'Enter house/flat number')">
+                    <span class="field-tick" id="tick-houseNo">✓</span>
+                    <span class="field-error" id="err-houseNo">Enter house / flat number</span>
+                </div>
+                <div class="form-group">
+                    <label>Street / Area *</label>
+                    <input type="text" id="custStreet" placeholder="e.g. MG Road, Near Bus Stand" oninput="rashiLive('custStreet','err-street','tick-street',v=>v.trim().length>=3,'Enter street/area')" onblur="rashiLive('custStreet','err-street','tick-street',v=>v.trim().length>=3,'Enter street/area')">
+                    <span class="field-tick" id="tick-street">✓</span>
+                    <span class="field-error" id="err-street">Enter street / area</span>
+                </div>
+                <div class="form-group">
+                    <label>Landmark <span style="font-weight:400;color:#aaa">(Optional)</span></label>
+                    <input type="text" id="custLandmark" placeholder="e.g. Near Ganesh Temple">
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                    <div class="form-group">
+                        <label>City *</label>
+                        <input type="text" id="custCity" placeholder="e.g. Pune" oninput="rashiLive('custCity','err-city','tick-city',v=>v.trim().length>=2,'Enter city')" onblur="rashiLive('custCity','err-city','tick-city',v=>v.trim().length>=2,'Enter city')">
+                        <span class="field-tick" id="tick-city">✓</span>
+                        <span class="field-error" id="err-city">Enter city</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Pincode *</label>
+                        <input type="text" id="custPin" placeholder="6-digit" maxlength="6" oninput="this.value=this.value.replace(/\D/g,'');rashiLive('custPin','err-pin','tick-pin',v=>/^\d{6}$/.test(v.trim()),'Valid 6-digit pincode')" onblur="rashiLive('custPin','err-pin','tick-pin',v=>/^\d{6}$/.test(v.trim()),'Valid 6-digit pincode')">
+                        <span class="field-tick" id="tick-pin">✓</span>
+                        <span class="field-error" id="err-pin">Valid 6-digit pincode</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>State *</label>
+                    <select id="custState" onchange="rashiLive('custState','err-state','tick-state',v=>v!=='','Please select your state')">
+                        <option value="">— Select State —</option>
+                        <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option selected>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option><option>Delhi</option><option>Jammu & Kashmir</option><option>Ladakh</option><option>Puducherry</option><option>Chandigarh</option><option>Dadra & Nagar Haveli</option><option>Daman & Diu</option><option>Lakshadweep</option><option>Andaman & Nicobar</option>
+                    </select>
+                    <span class="field-tick" id="tick-state">✓</span>
+                    <span class="field-error" id="err-state">Please select your state</span>
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <input type="hidden" id="payMethod" value="COD">
+                    <div class="pay-options">
+                        <div class="pay-card active" id="pay-cod" onclick="selectPay('COD')"><span class="pay-icon">💵</span><span class="pay-name">Cash on Delivery</span><span class="pay-check" id="chk-cod">✓</span></div>
+                        <div class="pay-card" id="pay-upi" onclick="selectPay('UPI')"><img src="Upi.jpg" class="pay-logo" alt="UPI" onerror="this.style.display='none';this.parentElement.insertAdjacentHTML('afterbegin','<span style=font-size:1.4rem>📱</span>')"><span class="pay-name">UPI <span class="pay-discount">5% OFF</span></span><span class="pay-check" id="chk-upi" style="display:none">✓</span></div>
+                    </div>
+                    <div class="upi-logos" id="upi-logos" style="display:none">
+                        <div class="upi-logo-item"><img src="Googlepay.jpg" alt="GPay"><span>GPay</span></div>
+                        <div class="upi-logo-item"><img src="Phonepay.jpg" alt="PhonePe"><span>PhonePe</span></div>
+                        <div class="upi-logo-item"><img src="Paytm.jpg" alt="Paytm"><span>Paytm</span></div>
+                        <div class="upi-logo-item"><img src="Upi.jpg" alt="UPI"><span>Any UPI</span></div>
+                    </div>
+                </div>
+                <div class="form-group" id="upi-wrap" style="display:none">
+                    <label>UPI ID *</label>
+                    <input type="text" id="upiId" placeholder="yourname@upi or 9876543210@ybl" oninput="rashiLive('upiId','err-upi','tick-upi',v=>/^[\w.\-+]+@[\w]+$/.test(v.trim()),'Valid UPI ID')" onblur="rashiLive('upiId','err-upi','tick-upi',v=>/^[\w.\-+]+@[\w]+$/.test(v.trim()),'Valid UPI ID')">
+                    <span class="field-tick" id="tick-upi">✓</span>
+                    <span class="field-error" id="err-upi">Valid UPI ID (e.g. name@upi or 9876543210@ybl)</span>
+                </div>
+                <div class="discount-note" id="upi-discount-note">🎉 You'll save 5% extra with online payment!</div>
+                <div class="coupon-box">
+                    <div class="coupon-row">
+                        <span class="coupon-icon">🏷️</span>
+                        <input type="text" id="couponInput" class="coupon-input" placeholder="Enter coupon code" oninput="this.value=this.value.toUpperCase()">
+                        <button type="button" class="coupon-apply-btn" onclick="applyCouponR()">Apply</button>
+                    </div>
+                    <div class="coupon-msg" id="coupon-msg"></div>
+                    <div class="coupon-chips">
+                        <span class="coupon-chip" onclick="prefillCouponR('FIRST50')">FIRST50</span>
+                        <span class="coupon-chip" onclick="prefillCouponR('DIVYA20')">DIVYA20</span>
+                        <span class="coupon-chip" onclick="prefillCouponR('DIVINE10')">DIVINE10</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cart-footer" style="padding:12px 16px 20px;background:#f7f7f7;border-top:none;">
+            <div class="order-summary">
+                <div class="summary-row"><span class="summary-label">Subtotal</span><span class="summary-val" id="sum-subtotal">₹0</span></div>
+                <div class="summary-row" id="row-upi-disc" style="display:none"><span class="summary-label" style="color:#2e7d32">UPI Discount (5%)</span><span class="summary-val" style="color:#2e7d32" id="sum-upi-disc">−₹0</span></div>
+                <div class="summary-row" id="row-coupon-disc" style="display:none"><span class="summary-label" style="color:#2e7d32">Coupon (<span id="applied-coupon-label"></span>)</span><span class="summary-val" style="color:#2e7d32" id="sum-coupon-disc">−₹0</span></div>
+                <div class="summary-row"><span class="summary-label">🚚 Shipping</span><span class="summary-val" id="sum-shipping"><span style="color:#2e7d32;font-weight:800">FREE</span></span></div>
+                <div class="summary-divider"></div>
+                <div class="summary-row summary-grand"><span>Grand Total</span><span id="sum-grand">₹0</span></div>
+                <div class="summary-savings" id="sum-savings" style="display:none">🎉 You're saving <strong id="savings-amount">₹0</strong> on this order!</div>
+            </div>
+            <button class="checkout-btn" onclick="placeOrder()">Place Order via WhatsApp 📲</button>
+        </div>
+    </div>
+
+    <!-- Success View -->
+    <div id="success-view" style="display:none;text-align:center;padding:60px 24px 0">
+        <div style="font-size:3.5rem">🎉</div>
+        <h3 style="margin-top:12px;font-size:1.2rem">Order Placed!</h3>
+        <p style="font-size:0.82rem;color:#666;margin:14px 0">Redirecting you to WhatsApp to confirm your order...</p>
+        <button class="checkout-btn" onclick="closeCart();showCartView()">Continue Shopping</button>
+    </div>
+</div>
+
+<a href="https://wa.me/qr/ZDDISJRBL3SLG1" class="whatsapp-float">💬</a>
+
+<footer>
+    <p style="font-weight:bold;color:var(--primary-orange)">DivyaKosh</p>
+    <p style="font-size:0.68rem;color:#aaa;margin-top:6px">India's Sacred Treasury of Crystals & Malas</p>
+    <p style="font-size:0.65rem;color:#555;margin-top:8px">
+        <a href="DivyaKosh.html">← Back to Shop</a> &nbsp;·&nbsp; <a href="kundali-service.html">Kundali Service</a>
+    </p>
+</footer>
+
+<script>
+const rashiData = {
+    Aries:       { hindi:'मेष',      icon:'♈', stones:['Red Jasper','Tiger Eye'],     images:['Redjasper.png','Tigereye.jpg'],   price:799,  desc:"Aries energy is bold & fast-moving. The Red Jasper & Tiger Eye bracelet brings the grounding balance and focused strength that Aries natives need.", benefits:[['Red Jasper','Grounding energy, emotional stability'],['Tiger Eye','Courage, focus & protection']] },
+    Taurus:      { hindi:'वृषभ',    icon:'♉', stones:['Rose Quartz','Emerald'],       images:['Rose_Quartz.jpg','Sphatik.jpg'],  price:849,  desc:"Taurus natives thrive on love, beauty and abundance. Rose Quartz opens the heart while Emerald attracts prosperity and patience.", benefits:[['Rose Quartz','Unconditional love & harmony'],['Emerald','Prosperity & patience']] },
+    Gemini:      { hindi:'मिथुन',   icon:'♊', stones:['Citrine','Pearl'],             images:['Pyrite.jpg','Sphatik.jpg'],       price:799,  desc:"Gemini minds are quick and versatile. Citrine boosts mental clarity and communication while Pearl brings emotional balance.", benefits:[['Citrine','Mental clarity & communication'],['Pearl','Emotional balance & calm']] },
+    Cancer:      { hindi:'कर्क',    icon:'♋', stones:['Moonstone','Pearl'],           images:['Sphatik.jpg','Rose_Quartz.jpg'],  price:899,  desc:"Cancer natives are deeply intuitive and nurturing. Moonstone enhances intuition while Pearl soothes emotional highs and lows.", benefits:[['Moonstone','Intuition & feminine energy'],['Pearl','Emotional soothing & calm']] },
+    Leo:         { hindi:'सिंह',    icon:'♌', stones:['Ruby','Carnelian'],            images:['Rudraksha.jpg','Karungali.jpg'],  price:999,  desc:"Leo is the king of the zodiac — bold, creative and magnetic. Ruby amplifies confidence and vitality while Carnelian ignites passion.", benefits:[['Ruby','Confidence, vitality & leadership'],['Carnelian','Passion, creativity & motivation']] },
+    Virgo:       { hindi:'कन्या',   icon:'♍', stones:['Sapphire','Peridot'],          images:['Karungali.jpg','Amethyst.jpg'],   price:849,  desc:"Virgo natives are analytical and service-oriented. Sapphire brings wisdom and focus while Peridot purifies and reduces anxiety.", benefits:[['Sapphire','Wisdom, focus & clarity'],['Peridot','Purification & stress relief']] },
+    Libra:       { hindi:'तुला',    icon:'♎', stones:['Opal','Rose Quartz'],          images:['Rose_Quartz.jpg','Amethyst.jpg'], price:799,  desc:"Libra seeks balance, beauty and harmonious relationships. Opal enhances creativity while Rose Quartz strengthens love and peace.", benefits:[['Opal','Creativity, inspiration & charm'],['Rose Quartz','Love, compassion & harmony']] },
+    Scorpio:     { hindi:'वृश्चिक', icon:'♏', stones:['Obsidian','Amethyst'],        images:['Karungali.jpg','Amethyst.jpg'],   price:849,  desc:"Scorpio is intense, intuitive and transformative. Obsidian offers deep protection from negativity while Amethyst purifies and calms.", benefits:[['Obsidian','Protection from negativity'],['Amethyst','Purification & spiritual clarity']] },
+    Sagittarius: { hindi:'धनु',     icon:'♐', stones:['Turquoise','Topaz'],           images:['Sphatik.jpg','Tigereye.jpg'],     price:799,  desc:"Sagittarius is the free-spirited explorer. Turquoise guides safe travels and truth while Topaz manifests good fortune and abundance.", benefits:[['Turquoise','Safe travels & truthfulness'],['Topaz','Abundance & manifestation']] },
+    Capricorn:   { hindi:'मकर',    icon:'♑', stones:['Garnet','Onyx'],               images:['Karungali.jpg','Rudraksha.jpg'],  price:849,  desc:"Capricorn is disciplined and ambitious. Garnet fuels passion and drive while Onyx provides grounding and strengthens willpower.", benefits:[['Garnet','Passion, drive & success'],['Onyx','Grounding, discipline & willpower']] },
+    Aquarius:    { hindi:'कुंभ',    icon:'♒', stones:['Amethyst','Aquamarine'],       images:['Amethyst.jpg','Sphatik.jpg'],     price:799,  desc:"Aquarius is visionary and humanitarian. Amethyst enhances higher thinking while Aquamarine brings clarity and calm communication.", benefits:[['Amethyst','Higher thinking & spiritual vision'],['Aquamarine','Clarity, calm & honest expression']] },
+    Pisces:      { hindi:'मीन',     icon:'♓', stones:['Aquamarine','Sphatik'],        images:['Sphatik.jpg','Rose_Quartz.jpg'],  price:849,  desc:"Pisces is deeply spiritual and empathetic. Aquamarine strengthens intuition while Sphatik (Crystal Quartz) amplifies positive energy.", benefits:[['Aquamarine','Intuition & spiritual connection'],['Sphatik','Amplification of positive energy']] }
+};
+const rashiOrder = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces'];
+
+let currentRashi = 'Aries';
+let carouselIdx = 0;
+let carouselInterval = null;
+let cart = [];
+
+function renderRashiGrid() {
+    document.getElementById('rashi-grid').innerHTML = rashiOrder.map(sign => {
+        const d = rashiData[sign];
+        return `<div class="rashi-card" onclick="changeRashi('${sign}')"><div class="r-icon">${d.icon}</div><div class="r-name">${sign}<br><span style="color:#aaa;font-weight:400">${d.hindi}</span></div></div>`;
+    }).join('');
+}
+
+function changeRashi(sign) {
+    if(!rashiData[sign]) return;
+    currentRashi = sign;
+    const d = rashiData[sign];
+    document.getElementById('rashiHeading').innerText = `${sign} (${d.hindi}) — ${d.stones.join(' & ')}`;
+    document.getElementById('rashiDesc').innerText = d.desc;
+    document.getElementById('rashiBenefits').innerHTML = d.benefits.map(([stone,benefit]) => `<li><strong>${stone}</strong> – ${benefit}</li>`).join('');
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.innerText.includes(sign)));
+    const activeTab = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.innerText.includes(sign));
+    if(activeTab) activeTab.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});
+    carouselIdx = 0;
+    renderCarousel();
+    setTimeout(updateWishUI, 50);
+}
+
+function renderCarousel() {
+    const d = rashiData[currentRashi];
+    const track = document.getElementById('slider');
+    const dots = document.getElementById('carousel-dots');
+    track.style.transform = 'translateX(0)';
+    track.innerHTML = d.images.map(img =>
+        `<div class="carousel-item"><div class="img-placeholder"><img src="${img}" style="width:100%;height:280px;object-fit:cover" onerror="this.parentElement.innerHTML='<span style=font-size:5rem>${d.icon}</span>'"></div></div>`
+    ).join('');
+    track.style.width = d.images.length * 100 + '%';
+    track.querySelectorAll('.carousel-item').forEach(el => el.style.width = (100/d.images.length) + '%');
+    dots.innerHTML = d.images.map((_,i) => `<div class="dot${i===0?' active':''}" onclick="goToSlide(${i})"></div>`).join('');
+    if(carouselInterval) clearInterval(carouselInterval);
+    carouselInterval = setInterval(() => shiftCarousel(1), 3500);
+}
+function shiftCarousel(dir) { const d = rashiData[currentRashi]; carouselIdx = (carouselIdx + dir + d.images.length) % d.images.length; goToSlide(carouselIdx); }
+function goToSlide(idx) {
+    carouselIdx = idx;
+    const d = rashiData[currentRashi];
+    document.getElementById('slider').style.transform = `translateX(-${(100/d.images.length)*idx}%)`;
+    document.querySelectorAll('.dot').forEach((dot,i) => dot.classList.toggle('active', i===idx));
+}
+
+function updateQty(val) { let q = parseInt(document.getElementById('qty').innerText)+val; if(q>=1) document.getElementById('qty').innerText=q; }
+
+function handleAction(type) {
+    const d = rashiData[currentRashi];
+    const qty = parseInt(document.getElementById('qty').innerText);
+    const id = 'rashi-' + currentRashi;
+    const name = `${currentRashi} (${d.hindi}) ${d.stones.join(' & ')} Bracelet`;
+    if(type === 'buy') { showBuyNowCheckout([{id, name, price:d.price, qty, emoji:d.icon}]); document.getElementById('qty').innerText=1; return; }
+    const existing = cart.find(i => i.id===id);
+    if(existing) existing.qty+=qty; else cart.push({id, name, price:d.price, qty, emoji:d.icon});
+    document.getElementById('qty').innerText=1;
+    updateCartUI();
+    showToastMsg(`✅ ${currentRashi} Bracelet added!`);
+}
+
+let buyNowMode = false, buyNowItems = [];
+function showBuyNowCheckout(items) { buyNowMode=true; buyNowItems=items; openCart(); document.getElementById('cart-view').style.display='none'; document.getElementById('checkout-view').style.display='flex'; recalcCheckout(buyNowItems); }
+function removeFromCart(id) { cart=cart.filter(i=>i.id!==id); updateCartUI(); }
+function clearCart() { cart=[]; updateCartUI(); }
+
+function updateCartUI() {
+    const list = document.getElementById('cart-items-list');
+    const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+    const count = cart.reduce((s,i)=>s+i.qty,0);
+    document.getElementById('cart-count').innerText = count;
+    document.getElementById('cart-total').innerText = '₹'+total.toLocaleString();
+    const pill = document.getElementById('cart-header-count');
+    if(pill) pill.innerText = count+(count===1?' item':' items');
+    if(!cart.length) { list.innerHTML='<p style="text-align:center;color:#888;margin-top:40px;font-size:0.88rem">Your cart is empty 🛒</p>'; }
+    else {
+        list.innerHTML = cart.map(item => `<div class="cart-item"><div class="cart-item-img">${item.emoji||'📿'}</div><div class="cart-item-info"><span class="cart-item-name">${item.name}</span><span class="cart-item-sub">₹${item.price.toLocaleString()} each</span><div class="cart-item-bottom"><div class="cart-qty-control"><button onclick="changeCartQty('${item.id}',-1)">−</button><span>${item.qty}</span><button onclick="changeCartQty('${item.id}',1)">+</button></div><span style="font-weight:800;color:#1C0A00">₹${(item.price*item.qty).toLocaleString()}</span><button class="remove-item-btn" onclick="removeFromCart('${item.id}')">🗑 Remove</button></div></div></div>`).join('');
+    }
+    recalcCheckout();
+}
+function changeCartQty(id,delta) { const item=cart.find(i=>i.id===id); if(!item)return; item.qty+=delta; if(item.qty<=0) cart=cart.filter(i=>i.id!==id); updateCartUI(); }
+
+const RASHI_COUPONS = { 'FIRST50':{type:'flat',value:50,label:'First Order ₹50 off'},'DIVYA20':{type:'percent',value:20,label:'20% off'},'DIVINE10':{type:'percent',value:10,label:'10% off'},'REFER100':{type:'flat',value:100,label:'Referral ₹100 off'} };
+let appliedCouponR = null;
+function prefillCouponR(code) { document.getElementById('couponInput').value=code; document.getElementById('couponInput').classList.remove('valid','invalid'); document.getElementById('coupon-msg').textContent=''; document.getElementById('coupon-msg').className='coupon-msg'; }
+function applyCouponR() {
+    const input=document.getElementById('couponInput'), msg=document.getElementById('coupon-msg'), btn=document.querySelector('.coupon-apply-btn'), code=input.value.trim().toUpperCase();
+    if(appliedCouponR) { appliedCouponR=null; input.value=''; input.classList.remove('valid','invalid'); msg.textContent=''; msg.className='coupon-msg'; btn.textContent='Apply'; btn.classList.remove('remove'); recalcCheckout(); return; }
+    if(!code) { msg.textContent='Please enter a coupon code'; msg.className='coupon-msg error'; return; }
+    if(!RASHI_COUPONS[code]) { input.classList.add('invalid'); input.classList.remove('valid'); msg.textContent='✗ Invalid code. Try FIRST50, DIVYA20 or DIVINE10'; msg.className='coupon-msg error'; return; }
+    appliedCouponR={code,...RASHI_COUPONS[code]}; input.classList.add('valid'); input.classList.remove('invalid');
+    msg.textContent=`✓ ${RASHI_COUPONS[code].label} applied!`; msg.className='coupon-msg success'; btn.textContent='Remove'; btn.classList.add('remove'); recalcCheckout();
+}
+
+function recalcCheckout(overrideItems) {
+    const pay=document.getElementById('payMethod')?.value||'COD';
+    const activeItems=overrideItems||(buyNowMode?buyNowItems:cart);
+    const subtotal=activeItems.reduce((s,i)=>s+i.price*i.qty,0);
+    const shipping=subtotal>=500?0:70;
+    const upiDisc=pay==='UPI'?Math.round(subtotal*0.05):0;
+    let couponDisc=0;
+    if(appliedCouponR){const base=subtotal-upiDisc;couponDisc=appliedCouponR.type==='flat'?Math.min(appliedCouponR.value,base):Math.round(base*appliedCouponR.value/100);}
+    const grand=subtotal-upiDisc-couponDisc+shipping;
+    document.getElementById('sum-subtotal').textContent='₹'+subtotal.toLocaleString();
+    document.getElementById('sum-grand').textContent='₹'+grand.toLocaleString();
+    const upiRow=document.getElementById('row-upi-disc'); if(upiRow){upiRow.style.display=upiDisc>0?'flex':'none';document.getElementById('sum-upi-disc').textContent='−₹'+upiDisc.toLocaleString();}
+    const couponRow=document.getElementById('row-coupon-disc'); if(couponRow){couponRow.style.display=couponDisc>0?'flex':'none';document.getElementById('sum-coupon-disc').textContent='−₹'+couponDisc.toLocaleString();}
+    if(appliedCouponR) document.getElementById('applied-coupon-label').textContent=appliedCouponR.code;
+    const shipEl=document.getElementById('sum-shipping');
+    if(shipEl){if(shipping===0)shipEl.innerHTML='<span style="color:#2e7d32;font-weight:800">FREE 🎁</span>';else shipEl.innerHTML='₹70 <span style="font-size:0.65rem;color:#e65100;font-weight:700">— Add ₹'+(500-subtotal)+' more for FREE</span>';}
+    const totalSaved=upiDisc+couponDisc+(subtotal>=500&&subtotal>0?70:0);
+    const savingsEl=document.getElementById('sum-savings');
+    if(savingsEl){if(totalSaved>0){document.getElementById('savings-amount').textContent='₹'+totalSaved.toLocaleString();savingsEl.style.display='block';}else savingsEl.style.display='none';}
+}
+
+function selectPay(method) {
+    document.getElementById('payMethod').value=method;
+    document.getElementById('pay-cod').classList.toggle('active',method==='COD');
+    document.getElementById('pay-upi').classList.toggle('active',method==='UPI');
+    document.getElementById('chk-cod').style.display=method==='COD'?'':'none';
+    document.getElementById('chk-upi').style.display=method==='UPI'?'':'none';
+    const isUpi=method==='UPI';
+    document.getElementById('upi-logos').style.display=isUpi?'flex':'none';
+    document.getElementById('upi-wrap').style.display=isUpi?'flex':'none';
+    const discNote=document.getElementById('upi-discount-note'); if(discNote)discNote.classList.toggle('show',isUpi);
+    if(!isUpi){const f=document.getElementById('upiId');f.classList.remove('invalid','valid');document.getElementById('err-upi').classList.remove('show');document.getElementById('tick-upi').classList.remove('show');}
+    recalcCheckout();
+}
+
+function openCart(){document.getElementById('cart-drawer').classList.add('active');document.getElementById('cart-overlay').classList.add('active');document.body.classList.add('cart-open');}
+function closeCart(){document.getElementById('cart-drawer').classList.remove('active');document.getElementById('cart-overlay').classList.remove('active');document.body.classList.remove('cart-open');buyNowMode=false;buyNowItems=[];}
+function toggleCart(){document.getElementById('cart-drawer').classList.contains('active')?closeCart():openCart();}
+function showCheckout(){buyNowMode=false;buyNowItems=[];if(!cart.length){showToastMsg('Cart is empty!');return;}openCart();document.getElementById('cart-view').style.display='none';document.getElementById('checkout-view').style.display='flex';document.getElementById('success-view').style.display='none';recalcCheckout();}
+function showCartView(){document.getElementById('checkout-view').style.display='none';document.getElementById('success-view').style.display='none';document.getElementById('cart-view').style.display='flex';}
+
+function rashiLive(fieldId,errId,tickId,testFn,errMsg){const field=document.getElementById(fieldId),err=document.getElementById(errId),tick=document.getElementById(tickId),val=field.value,isValid=testFn(val);field.classList.toggle('invalid',!isValid&&val.length>0);field.classList.toggle('valid',isValid);if(err){err.textContent=errMsg;err.classList.toggle('show',!isValid&&val.length>0);}if(tick)tick.classList.toggle('show',isValid);}
+
+function validateForm(){
+    let valid=true;
+    const name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),houseNo=document.getElementById('custHouseNo').value.trim(),street=document.getElementById('custStreet').value.trim(),city=document.getElementById('custCity').value.trim(),pin=document.getElementById('custPin').value.trim(),state=document.getElementById('custState').value,pay=document.getElementById('payMethod').value,upi=document.getElementById('upiId').value.trim();
+    function forceErr(fId,eId,tId,show,msg){const f=document.getElementById(fId),e=document.getElementById(eId),t=document.getElementById(tId);f.classList.toggle('invalid',show);f.classList.toggle('valid',!show&&f.value.trim().length>0);if(e){e.textContent=msg;e.classList.toggle('show',show);}if(t)t.classList.toggle('show',!show&&f.value.trim().length>0);if(show)valid=false;}
+    forceErr('custName','err-name','tick-name',name.length<2,'Enter your full name');
+    forceErr('custPhone','err-phone','tick-phone',!/^[6-9]\d{9}$/.test(phone),'Valid 10-digit number');
+    forceErr('custHouseNo','err-houseNo','tick-houseNo',houseNo.length<1,'Enter house/flat number');
+    forceErr('custStreet','err-street','tick-street',street.length<3,'Enter street/area');
+    forceErr('custCity','err-city','tick-city',city.length<2,'Enter city');
+    forceErr('custPin','err-pin','tick-pin',!/^\d{6}$/.test(pin),'Valid 6-digit pincode');
+    forceErr('custState','err-state','tick-state',state==='','Please select your state');
+    if(pay==='UPI')forceErr('upiId','err-upi','tick-upi',!/^[\w.\-+]+@[\w]+$/.test(upi),'Valid UPI ID');
+    if(!valid){const first=document.querySelector('#checkout-view .invalid');if(first)first.focus();}
+    return valid;
+}
+
+function placeOrder(){
+    if(!validateForm())return;
+    const name=document.getElementById('custName').value.trim(),phone=document.getElementById('custPhone').value.trim(),houseNo=document.getElementById('custHouseNo').value.trim(),street=document.getElementById('custStreet').value.trim(),landmark=document.getElementById('custLandmark').value.trim(),city=document.getElementById('custCity').value.trim(),pin=document.getElementById('custPin').value.trim(),state=document.getElementById('custState').value,pay=document.getElementById('payMethod').value,upi=pay==='UPI'?document.getElementById('upiId').value.trim():'N/A';
+    const activeItems=buyNowMode?buyNowItems:cart;
+    const subtotal=activeItems.reduce((s,i)=>s+i.price*i.qty,0),shipping=subtotal>=500?0:70,upiDisc=pay==='UPI'?Math.round(subtotal*0.05):0;
+    let couponDisc=0;if(appliedCouponR){const base=subtotal-upiDisc;couponDisc=appliedCouponR.type==='flat'?Math.min(appliedCouponR.value,base):Math.round(base*appliedCouponR.value/100);}
+    const grand=subtotal-upiDisc-couponDisc+shipping;
+    const items=activeItems.map(i=>`• ${i.name} (x${i.qty}) - ₹${(i.price*i.qty).toLocaleString()}`).join('%0A');
+    let discLines='';if(upiDisc>0)discLines+=`%0A*UPI Discount (5%):* −₹${upiDisc}`;if(couponDisc>0)discLines+=`%0A*Coupon (${appliedCouponR.code}):* −₹${couponDisc}`;
+    const shipLine=shipping===0?'%0A*Shipping:* FREE 🎁':`%0A*Shipping:* ₹${shipping}`;
+    const landmarkLine=landmark?`%0A*Landmark:* ${landmark}`:'';
+    const msg=`*NEW ORDER — DivyaKosh (Rashi Page)* 🌟%0A%0A*Name:* ${name}%0A*Phone:* ${phone}%0A%0A*📍 Delivery Address*%0A*House/Flat:* ${houseNo}%0A*Street:* ${street}${landmarkLine}%0A*City:* ${city}%0A*State:* ${state}%0A*Pincode:* ${pin}%0A%0A*Payment:* ${pay}${pay==='UPI'?`%0A*UPI ID:* ${upi}`:''}%0A%0A*Items:*%0A${items}%0A%0A*Subtotal:* ₹${subtotal.toLocaleString()}${discLines}${shipLine}%0A*Grand Total:* ₹${grand.toLocaleString()}`;
+    window.open(`https://wa.me/918788184741?text=${msg}`,'_blank');
+    document.getElementById('checkout-view').style.display='none';
+    document.getElementById('success-view').style.display='block';
+    if(!buyNowMode){cart=[];}buyNowMode=false;buyNowItems=[];appliedCouponR=null;updateCartUI();
+}
+
+function showToastMsg(msg){const t=document.getElementById('cart-toast');t.innerText=msg;t.classList.add('show');const ic=document.getElementById('cart-icon-ui');if(ic)ic.classList.add('cart-bounce');setTimeout(()=>{t.classList.remove('show');if(ic)ic.classList.remove('cart-bounce');},2200);}
+
+// ── INIT ──
+renderRashiGrid();
+renderCarousel();
+window.addEventListener('load',()=>{const sign=new URLSearchParams(window.location.search).get('sign');if(sign&&rashiData[sign])changeRashi(sign);});
+
+// ── WISHLIST (shared with DivyaKosh.html via localStorage) ──
+let wishlist=JSON.parse(localStorage.getItem('dk_wishlist')||'[]');
+function saveWishlist(){try{localStorage.setItem('dk_wishlist',JSON.stringify(wishlist));}catch(e){}}
+
+function toggleRashiWish(){
+    const d=rashiData[currentRashi],id='rashi-'+currentRashi,name=currentRashi+' ('+d.hindi+') '+d.stones.join(' & ')+' Bracelet',btn=document.getElementById('rashi-wish-btn'),already=wishlist.find(w=>w.id===id);
+    if(already){wishlist=wishlist.filter(w=>w.id!==id);btn.textContent='🤍 Save';btn.classList.remove('wished');showToastMsg('🤍 Removed from wishlist');}
+    else{wishlist.push({id,name,price:d.price,img:null,emoji:d.icon});btn.textContent='❤️ Saved';btn.classList.add('wished');showToastMsg('❤️ Added to wishlist!');}
+    btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');saveWishlist();updateWishUI();
+}
+
+function updateWishUI(){
+    const count=wishlist.length,badge=document.getElementById('wish-count-badge');
+    if(badge){badge.textContent=count;badge.classList.toggle('show',count>0);}
+    const hdr=document.getElementById('wish-header-count');if(hdr)hdr.textContent=count?'('+count+' items)':'';
+    const id='rashi-'+currentRashi,btn=document.getElementById('rashi-wish-btn');
+    if(btn){const wished=wishlist.some(w=>w.id===id);btn.textContent=wished?'❤️ Saved':'🤍 Save';btn.classList.toggle('wished',wished);}
+    const list=document.getElementById('wish-items-list');if(!list)return;
+    if(!wishlist.length){list.innerHTML='<div class="wish-empty"><div>🤍</div><p>Your wishlist is empty.<br>Tap Save on any Rashi bracelet!</p></div>';return;}
+    list.innerHTML=wishlist.map(w=>`<div class="wish-item"><div class="wish-item-img">${w.emoji||'📿'}</div><div class="wish-item-info"><span class="wish-item-name">${w.name}</span><span class="wish-item-price">₹${parseInt(w.price).toLocaleString()}</span></div><div class="wish-item-actions"><button class="wish-add-btn" onclick="wishAddToCart('${w.id}')">Add to Cart</button><button class="wish-remove-btn" onclick="removeFromWish('${w.id}')">🗑️ Remove</button></div></div>`).join('');
+}
+
+function wishAddToCart(id){const item=wishlist.find(w=>w.id===id);if(!item)return;const existing=cart.find(i=>i.id===id);if(existing)existing.qty+=1;else cart.push({id:item.id,name:item.name,price:parseInt(item.price),qty:1,emoji:item.emoji||null});updateCartUI();showToastMsg('✅ '+item.name+' added to cart!');}
+function addAllWishToCart(){if(!wishlist.length)return;wishlist.forEach(item=>{const existing=cart.find(i=>i.id===item.id);if(existing)existing.qty+=1;else cart.push({id:item.id,name:item.name,price:parseInt(item.price),qty:1,emoji:item.emoji||null});});updateCartUI();closeWishlist();showToastMsg('🛒 All wishlist items added to cart!');}
+function removeFromWish(id){wishlist=wishlist.filter(w=>w.id!==id);saveWishlist();updateWishUI();}
+function openWishlist(){document.getElementById('wish-drawer').classList.add('active');document.getElementById('wish-overlay').classList.add('active');document.body.style.overflow='hidden';updateWishUI();}
+function closeWishlist(){document.getElementById('wish-drawer').classList.remove('active');document.getElementById('wish-overlay').classList.remove('active');document.body.style.overflow='';}
+
+updateWishUI();
+</script>
+</body>
+</html>
